@@ -1,0 +1,1573 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b3b5f">
+  <meta name="application-name" content="LogPT"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/nayttoarviointi-192.png">
+  <title>LogPT – Näytön arviointi</title>
+  <style>
+    :root{--navy:#0b3b5f;--blue:#0b5fa5;--ink:#102a43;--muted:#627d98;--line:#d9e2ec;--paper:#f5f8fb;--soft:#eaf4fc;--green:#176342;--radius:15px}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.top{min-height:69px;padding:10px 32px;display:flex;align-items:center;justify-content:space-between;gap:18px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:10px;font-weight:800}.mark{display:grid;place-items:center;width:31px;height:31px;border-radius:9px;background:var(--navy);color:#fff}.steps{display:flex;gap:12px}.step{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px;font-weight:750}.step i{display:grid;place-items:center;width:23px;height:23px;border:1px solid #b8c7d6;border-radius:50%;font-style:normal;font-size:12px}.step.active{color:var(--blue)}.step.active i{background:var(--blue);border-color:var(--blue);color:#fff}.step.done{color:var(--green)}.step.done i{background:#e8f5ee;border-color:#55b782}.top-right{display:flex;align-items:center;gap:15px}.link-button{border:0;background:transparent;color:var(--blue);font-size:13px;font-weight:750}.save{display:flex;align-items:center;gap:8px;color:var(--green);font-size:12px;font-weight:700}.save i{width:9px;height:9px;border-radius:50%;background:#23a36a}.stage{max-width:1180px;margin:auto;padding:38px 32px 70px}.screen{display:none}.screen.active{display:block}.setup{max-width:860px;margin:auto}.setup h1{margin:0;font-size:32px;line-height:1.15;letter-spacing:-.04em}.lead{margin:8px 0 25px;color:var(--muted)}.note{max-width:860px;margin:0 auto 20px;padding:12px 14px;border:1px solid #c9def0;border-radius:12px;background:#edf7ff;color:#245375;font-size:14px}.note b{margin-right:7px;color:var(--blue)}.panel,.report-card{padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:0 3px 14px #102a4308}.panel h2,.report-card h2{margin:0 0 16px;font-size:19px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field label{display:block;margin-bottom:6px;color:#486581;font-size:13px;font-weight:750}.field input,.field select{width:100%;padding:11px 12px;border:1px solid #cbd7e2;border-radius:9px;background:#fff}.field input:focus,.field select:focus,.final-grade:focus,.notes textarea:focus{outline:3px solid #b9def9;border-color:var(--blue)}.subhead{margin:22px 0 9px;color:#486581;font-size:14px;font-weight:750}.paths{display:grid;grid-template-columns:1fr 1fr;gap:12px}.path:last-child{grid-column:1/-1}.path{position:relative;padding:17px 17px 16px 48px;border:1px solid #cbd7e2;border-radius:12px;background:#fff;text-align:left}.path:hover{border-color:#87c5ee}.path.selected{background:var(--soft);border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}.radio{position:absolute;left:16px;top:20px;width:18px;height:18px;border:2px solid #8aa2b6;border-radius:50%}.selected .radio{border:5px solid var(--blue)}.path b,.choice b{display:block}.path span,.choice span{display:block;margin-top:3px;color:var(--muted);font-size:13px}.actions{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:24px}.hint,.count{color:var(--muted);font-size:13px}.primary,.secondary,.danger{padding:12px 17px;border-radius:10px;font-weight:800}.primary{border:0;background:var(--blue);color:#fff;box-shadow:0 3px 8px #0b5fa536}.secondary{border:1px solid #b9cbdc;background:#fff;color:#1f4b6e}.danger{border:1px solid #e5b6b6;background:#fff;color:#a42d2d}.selection-summary{margin-bottom:18px;padding:14px 16px;border-left:4px solid var(--blue);border-radius:9px;background:var(--soft)}.selection-summary b{display:block}.selection-summary span{color:#486581;font-size:13px}.groups{display:grid;gap:14px}.group{overflow:hidden;border:1px solid var(--line);border-radius:13px;background:#fff}.group-title{width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:0;background:#fbfdff;color:var(--ink);text-align:left;font-weight:750}.group-title span{color:var(--muted);font-size:13px;font-weight:500}.group-title i{font-style:normal;color:var(--blue)}.group-body{display:block}.group.closed .group-body{display:none}.choice{display:flex;gap:12px;padding:14px 16px;border-top:1px solid #edf1f5;background:#fff}.choice input{width:18px;height:18px;margin-top:3px;accent-color:var(--blue)}
+    .evaluation{display:grid;grid-template-columns:258px minmax(0,1fr);min-height:calc(100vh - 69px);margin:-38px -32px -70px}.side{padding:25px 16px;background:#fff;border-right:1px solid var(--line)}.qualification{margin-bottom:24px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fbfdff;font-size:13px}.qualification b{display:block}.qualification span{color:var(--muted);font-size:12px}.label{display:block;margin:0 9px 9px;color:var(--muted);font-size:12px;font-weight:750;letter-spacing:.055em;text-transform:uppercase}.modules{display:grid;gap:5px}.module{display:grid;grid-template-columns:9px 1fr auto;gap:9px;align-items:center;width:100%;padding:11px 9px;border:0;border-radius:10px;background:transparent;color:var(--ink);text-align:left;font-size:13px}.module.active{background:var(--soft);color:var(--navy);font-weight:750}.dot{width:9px;height:9px;border-radius:50%;background:#f2a125}.dot.done{background:#24a36c}.module small{color:var(--muted);font-size:11px}.main{min-width:0}.crumb{padding:17px 38px 0;color:var(--muted);font-size:14px}.crumb b{color:var(--ink)}.content{max-width:990px;margin:auto;padding:26px 38px 70px}.title-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:25px}.title-row h1{margin:0;font-size:29px;line-height:1.16;letter-spacing:-.035em}.sub{margin:7px 0 0;color:var(--muted)}.progress-box{min-width:155px;padding:11px 14px;border-left:4px solid var(--blue);border-radius:8px;background:#fff;box-shadow:0 2px 10px #102a4309}.progress-box b{display:block;font-size:17px}.progress-box span{color:var(--muted);font-size:12px}.eval-grid{display:grid;grid-template-columns:minmax(0,1fr) 225px;gap:22px}.context{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:var(--line)}.context div{padding:13px 14px;background:#fff}.context span{display:block;color:var(--muted);font-size:12px}.context b{display:block;margin-top:3px;font-size:13px}.criteria{display:grid;gap:13px;margin-top:18px}.criterion{padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:0 2px 10px #102a4308}.criterion-head{display:flex;gap:12px;align-items:flex-start}.bullet{flex:0 0 12px;color:var(--blue);font-size:24px;line-height:.85}.criterion h2{margin:1px 0 0;font-size:16px;line-height:1.35}.grading{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:14px;margin-top:14px;border-top:1px solid #edf1f5}.grading label{margin-right:4px;color:var(--muted);font-size:13px;font-weight:750}.grade{width:37px;height:34px;border:1px solid #c6d4e1;border-radius:9px;background:#fff;color:#334e68;font-weight:800}.grade.selected{border-color:var(--blue);background:var(--blue);color:#fff}.notes{margin-top:18px;padding:17px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}.notes label{display:block;margin-bottom:7px;color:#486581;font-size:13px;font-weight:800}.notes textarea{width:100%;min-height:100px;padding:11px 12px;border:1px solid #cbd7e2;border-radius:9px;resize:vertical}.quicknav{position:sticky;top:88px;padding:17px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}.quicknav h3{margin:0;font-size:15px}.quicknav p{margin:4px 0 13px;color:var(--muted);font-size:12px}.quick{display:block;width:100%;padding:10px 8px;border:1px solid transparent;border-radius:9px;background:#fff;color:#334e68;text-align:left;font-size:13px}.quick.current{border-color:#a9d4f3;background:var(--soft);color:var(--navy);font-weight:750}.quick small{display:block;margin-top:2px;color:var(--muted);font-size:11px;font-weight:500}.quicknav hr{margin:16px 0;border:0;border-top:1px solid var(--line)}.nextprev{display:grid;grid-template-columns:1fr 1fr;gap:7px}.nextprev button{padding:8px 5px;border:1px solid #b9cbdc;border-radius:9px;background:#fff;color:#1f4b6e;font-size:12px;font-weight:750}.nextprev button:last-child{border-color:var(--blue);background:var(--blue);color:#fff}.module-grade{margin-top:22px;padding:17px;border:1px solid #bdd8ee;border-radius:var(--radius);background:#f7fbfe}.module-grade label{display:block;margin-bottom:6px;color:#245375;font-size:13px;font-weight:800}.final-grade{width:100%;max-width:230px;padding:10px;border:1px solid #96b8d3;border-radius:9px;background:#fff}.eval-finish{margin-top:23px;display:flex;justify-content:flex-end}.mobile-parts{display:none}.grade-table{width:100%;border-collapse:collapse}.grade-table th,.grade-table td{padding:12px;border-bottom:1px solid #e8eef4;text-align:left}.grade-table th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}.grade-table select{padding:8px;border:1px solid #bfd0df;border-radius:8px;background:#fff;color:var(--blue);font-weight:800}.signatures{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.signature{padding:15px;border:1px solid var(--line);border-radius:12px;background:#fbfdff}.signature b{display:block;font-size:14px}.signature span{display:block;min-height:20px;margin:2px 0 10px;color:var(--muted);font-size:12px}.signature canvas{display:block;width:100%;height:116px;border:1px dashed #8ca5b7;border-radius:8px;background:#fff;touch-action:none}.signature label{display:block;margin-top:13px;color:var(--muted);font-size:12px}.signature .date{width:100%;margin-top:3px;padding:8px 0;border:0;border-bottom:1px solid #8ca5b7;background:transparent}.sig-clear{margin-top:8px;padding:0;border:0;background:transparent;color:var(--blue);font-size:12px;font-weight:750}.report-notes{margin-top:24px;padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:0 3px 14px #102a4308}.report-notes h2{margin:0 0 16px;font-size:19px}.report-note{padding:14px 0;border-top:1px solid #e8eef4;white-space:pre-wrap}.report-note:first-child{border-top:0}.report-note h3{margin:0 0 6px;font-size:15px}.report-note p{margin:0;color:#334e68}.report-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:22px}.report-actions button{display:inline-flex;align-items:center;gap:8px}.toast{position:fixed;right:22px;bottom:22px;z-index:10;display:none;padding:12px 15px;border-radius:10px;background:#173f5d;color:#fff;box-shadow:0 8px 22px #102a4350;font-size:14px}.toast.show{display:block}.empty{padding:30px;text-align:center;color:var(--muted)}
+    @media(max-width:950px){.evaluation{grid-template-columns:1fr}.side,.quicknav{display:none}.content{padding:25px 24px 84px}.crumb{padding:16px 24px 0}.mobile-parts{display:block;position:fixed;right:18px;bottom:16px;z-index:3;padding:12px 16px;border:0;border-radius:999px;background:var(--navy);color:#fff;box-shadow:0 8px 22px #102a4350;font-weight:750}}@media(max-width:650px){.top{padding:9px 16px}.brand{font-size:14px}.steps{gap:5px}.step{font-size:0}.step i{font-size:12px}.top-right .link-button{display:none}.save{font-size:0}.stage{padding:25px 16px 65px}.setup h1{font-size:27px}.panel,.report-card,.report-notes{padding:19px}.fields,.paths,.signatures{grid-template-columns:1fr}.path:last-child{grid-column:auto}.actions{align-items:stretch;flex-direction:column-reverse}.actions .primary,.actions .secondary{width:100%}.report-actions{width:100%;flex-direction:column-reverse}.report-actions button{width:100%;justify-content:center}.evaluation{margin:-25px -16px -65px}.content{padding:20px 16px 82px}.crumb{padding:14px 16px 0}.title-row{display:block}.title-row h1{font-size:25px}.progress-box{display:inline-block;margin-top:16px}.context{grid-template-columns:1fr}.criterion{padding:16px}.grading label{width:100%}.grade{flex:1;min-width:32px}}@media print{.top,.actions,.eval-finish,.mobile-parts,.toast,.sig-clear,.screen-average{display:none!important}.screen{display:none!important}.screen.active{display:block!important}.stage{padding:0}.setup{max-width:none}.report-card,.report-notes{border:0;box-shadow:none}.report-notes{break-before:page;page-break-before:always;margin-top:0}.signature canvas{border:0;border-bottom:1px solid #555}.signature{break-inside:avoid}}
+    .report-assessments{margin-top:24px;padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:0 3px 14px #102a4308}.report-assessments h2{margin:0 0 16px;font-size:19px}.report-assessment{padding:18px 0;border-top:1px solid #e8eef4;break-inside:avoid}.report-assessment:first-child{padding-top:0;border-top:0}.report-assessment h3{margin:0 0 10px;font-size:16px}.report-assessment ol{margin:0;padding-left:22px}.report-assessment li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid #f0f4f7}.report-assessment li span{flex:1}.report-assessment li b{color:var(--blue)}.notes textarea{min-height:210px}.eval-grid>.notes{grid-column:1/-1}.eval-finish{display:flex;justify-content:space-between;gap:14px}.mobile-module-panel{display:none}@media(max-width:950px){.mobile-module-panel.open{position:fixed;inset:0;z-index:20;display:block;background:#102a4366}.mobile-module-sheet{position:absolute;right:0;bottom:0;left:0;max-height:78vh;padding:20px 16px 28px;overflow:auto;border-radius:20px 20px 0 0;background:#fff;box-shadow:0 -10px 35px #102a4340}.mobile-module-sheet header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.mobile-module-sheet h2{margin:0;font-size:18px}.mobile-module-close{padding:8px 10px;border:0;border-radius:8px;background:var(--soft);color:var(--navy);font-weight:800}.mobile-module-choice{display:flex;width:100%;gap:10px;align-items:center;padding:14px 8px;border:0;border-bottom:1px solid #e8eef4;background:#fff;color:var(--ink);text-align:left}.mobile-module-choice.active{background:var(--soft);color:var(--navy);font-weight:800}.mobile-module-choice small{margin-left:auto;color:var(--muted)}}@media(max-width:650px){.eval-finish{align-items:stretch;flex-direction:column-reverse}.eval-finish button{width:100%}}@media print{.mobile-module-panel{display:none!important}.report-assessments{break-before:page;page-break-before:always;margin-top:0;border:0;box-shadow:none}.report-assessment{break-inside:auto}.report-assessment li{break-inside:avoid}}
+    @media(min-width:651px) and (max-width:950px){.evaluation{grid-template-columns:210px minmax(0,1fr)}.side{display:block;padding:20px 10px}.quicknav,.mobile-parts{display:none}.content{padding:24px 20px 70px}.crumb{padding:16px 20px 0}.module{padding:10px 6px;font-size:12px}.qualification{margin-bottom:16px}}
+    @media(max-width:950px){.eval-grid{grid-template-columns:minmax(0,1fr)}}
+    @media(max-width:650px){.criteria{margin-right:-16px;margin-left:-16px}.criterion{border-right:0;border-left:0;border-radius:0;box-shadow:none}}
+    .criterion .bullet{display:none}.start-actions{display:flex;align-items:center;gap:10px}@media(max-width:650px){.start-actions{display:grid;width:100%;gap:10px}.start-actions button{width:100%}}
+    .completion{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:14px;margin-top:14px;border-top:1px solid #edf1f5}.completion label{margin-right:4px;color:var(--muted);font-size:13px;font-weight:750}.completion-choice{min-height:34px;padding:7px 10px;border:1px solid #c6d4e1;border-radius:9px;background:#fff;color:#334e68;font-size:13px;font-weight:800}.completion-choice.completed.selected{border-color:#176342;background:#176342;color:#fff}.completion-choice.not-completed.selected{border-color:#a42d2d;background:#a42d2d;color:#fff}.completion-choice.na.selected{border-color:#627d98;background:#627d98;color:#fff}
+    .demonstration-method,.assessment-scale,.report-scale{margin-top:18px;padding:18px;border:1px solid #bdd8ee;border-radius:var(--radius);background:#f7fbfe}.demonstration-method h2,.report-demonstration h4,.report-scale h2{margin:0 0 8px;font-size:16px}.demonstration-method p,.report-demonstration p{margin:0;color:#334e68}.assessment-scale{padding:0;background:#fff;border-color:var(--line)}.assessment-scale summary{padding:15px 17px;color:var(--blue);cursor:pointer;font-weight:800}.assessment-scale>div{padding:0 17px 17px;border-top:1px solid #e8eef4}.assessment-scale h2{margin:14px 0 6px;font-size:16px}.scale-table{width:100%;border-collapse:collapse;font-size:14px}.scale-table th,.scale-table td{padding:10px 8px;border-top:1px solid #e8eef4;vertical-align:top;text-align:left}.scale-table th{width:130px;color:#245375}.scale-table ul{margin:0;padding-left:18px}.report-demonstration{margin-top:13px;padding:12px 14px;border-left:3px solid #6aaed6;background:#f7fbfe}.report-scale{break-before:page;page-break-before:always}.report-scale .scale-table{font-size:13px}.report-final.missing{border:2px solid #b42318;background:#fff6f5;color:#8b1e17}.report-final.missing:focus{outline-color:#f7b1ad}.assessment-acknowledgement{margin:12px 0 13px;padding:11px 12px;border:1px solid #bdd8ee;border-radius:9px;background:#f7fbfe}.assessment-acknowledgement label{display:flex;gap:9px;align-items:flex-start;margin:0;color:#245375;font-size:12px;line-height:1.4}.assessment-acknowledgement input{flex:0 0 auto;width:18px;height:18px;margin:0;accent-color:var(--blue)}.assessment-acknowledgement a{display:inline-block;margin-top:8px;color:var(--blue);font-size:12px;font-weight:750}.assessment-acknowledgement input:focus-visible{outline:3px solid #b9def9;outline-offset:2px}@media(max-width:650px){.demonstration-method{border-right:0;border-left:0;border-radius:0}.assessment-scale{margin-right:-16px;margin-left:-16px;border-right:0;border-left:0;border-radius:0}.scale-table th{width:104px}.scale-table th,.scale-table td{padding:9px 6px}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="brand"><span class="mark">L</span><span>LogPT</span></div><div class="steps"><span class="step active" data-step="1"><i>1</i>Tiedot</span><span class="step" data-step="2"><i>2</i>Tutkinnon osat</span><span class="step" data-step="3"><i>3</i>Arviointi</span><span class="step" data-step="4"><i>4</i>Yhteenveto</span></div><div class="top-right"><button class="link-button" id="shareApp" type="button">↗ Jaa sovellus</button><div class="save"><i></i><span id="saveText">Tallennettu tälle laitteelle</span></div></div></header>
+  <main class="stage">
+    <section class="screen active" id="screen1"><div class="note"><b>Tietosuojahuomautus</b>Älä kirjaa sovellukseen näytön suorittajan nimeä, henkilötunnusta, terveystietoja tai muuta arkaluontoista tietoa.</div><div class="setup"><h1>Aloita näytön arviointi</h1><p class="lead">Kirjaa näytön perustiedot ja valitse suoritettava tehtävä.</p><div class="panel"><h2>Näytön tiedot</h2><div class="fields"><div class="field"><label for="demoId">Näytön tunniste</label><input id="demoId" placeholder="Esim. Näyttö 2026-01" autocomplete="off"></div><div class="field"><label for="place">Näyttöpaikka ja yritys</label><input id="place" placeholder="Esim. TTS, Vantaa / Yritys Oy"></div><div class="field"><label for="schoolName">Oppilaitoksen edustajan nimi</label><input id="schoolName" placeholder="Kirjoita nimi" autocomplete="name"></div><div class="field"><label for="workName">Työelämän / oppilaitoksen edustajan nimi</label><input id="workName" placeholder="Kirjoita nimi" autocomplete="name"></div><div class="field"><label for="date">Arviointipäivä</label><input id="date" type="date"></div></div><p class="subhead">Valitse tehtävä</p><div class="paths"><button class="path selected" type="button" data-path="service"><span class="radio"></span><b>Palvelulogistiikkatyöntekijä</b></button><button class="path" type="button" data-path="bus"><span class="radio"></span><b>Linja-autonkuljettaja</b></button><button class="path" type="button" data-path="heavy"><span class="radio"></span><b>Kuorma-autonkuljettaja/yhdistelmäajoneuvonkuljettaja</b></button></div></div><div class="actions"><span class="hint">Tiedot tallentuvat tälle laitteelle, kunnes päätät näytön.</span><button class="primary" type="button" data-next="2">Jatka tutkinnon osiin →</button></div></div></section>
+    <section class="screen" id="screen2"><div class="setup"><h1>Valitse tutkinnon osat</h1><p class="lead">Valitse tämän näytön tutkinnon osat. Ryhmät voi avata ja sulkea.</p><div class="selection-summary"><b id="selectedPath">Palvelulogistiikkatyöntekijä</b><span id="selectionInfo">Logistiikan perustutkinto</span></div><div class="groups" id="partGroups"></div><p class="count"><span id="selectedCount">0</span> tutkinnon osaa valittu</p><div class="actions"><button class="secondary" type="button" data-back="1">← Takaisin tietoihin</button><button class="primary" id="toEvaluation" type="button">Siirry arviointiin →</button></div></div></section>
+    <section class="screen" id="screen3"><div class="evaluation"><aside class="side"><div class="qualification"><b>Logistiikan perustutkinto</b><span id="sidePath"></span></div><span class="label">Valitut tutkinnon osat</span><nav class="modules" id="moduleList"></nav></aside><div class="main"><div class="crumb"><b>Arviointi</b> / Logistiikan perustutkinto</div><div class="content"><div id="evaluationContent"></div><button class="mobile-parts" id="mobileModules">☰ Tutkinnon osat</button></div></div></div></section>
+    <section class="screen" id="screen4"><div class="setup"><h1>Näytön arvioinnin yhteenveto</h1><p class="lead">Vahvista tutkinnon osien arvosanat ja piirrä allekirjoitukset ennen raportin tallentamista.</p><div class="report-card"><h2>Tutkinnon osien arvosanat</h2><table class="grade-table"><thead><tr><th>Tutkinnon osa</th><th>Laajuus</th><th>Arvosana</th></tr></thead><tbody id="reportGrades"></tbody></table><h2 style="margin-top:28px">Allekirjoitukset</h2><div class="signatures"><div class="signature"><b>Oppilaitoksen edustaja</b><span id="reportSchoolName">Nimi puuttuu</span><canvas id="sigSchool" aria-label="Oppilaitoksen edustajan allekirjoitus"></canvas><button class="sig-clear" data-clear="sigSchool" type="button">Tyhjennä allekirjoitus</button><label>Allekirjoituspäivä</label><input class="date" id="sigSchoolDate" type="date"></div><div class="signature"><b>Työelämän / oppilaitoksen edustaja</b><span id="reportWorkName">Nimi puuttuu</span><canvas id="sigWork" aria-label="Työelämän edustajan allekirjoitus"></canvas><button class="sig-clear" data-clear="sigWork" type="button">Tyhjennä allekirjoitus</button><label>Allekirjoituspäivä</label><input class="date" id="sigWorkDate" type="date"></div><div class="signature"><b>Opiskelija</b><span>Allekirjoitus</span><canvas id="sigStudent" aria-label="Opiskelijan allekirjoitus"></canvas><button class="sig-clear" data-clear="sigStudent" type="button">Tyhjennä allekirjoitus</button><label>Allekirjoituspäivä</label><input class="date" id="sigStudentDate" type="date"></div></div></div><section class="report-notes" id="reportNotes" hidden><h2>Huomiot</h2><div id="reportNotesContent"></div></section><section class="report-scale" id="reportScale"></section><div class="actions"><button class="secondary" type="button" data-back="3">← Palaa arviointiin</button><div class="report-actions"><button class="danger" id="clearAll" type="button">Päätä näyttö ja tyhjennä tiedot</button><button class="secondary" id="shareReport" type="button">↗ Jaa raportti</button><button class="primary" id="saveReport" type="button">↓ Tulosta / tallenna PDF</button></div></div></div></section>
+  </main><div class="toast" id="toast" role="status"></div>
+  <script src="jspdf.umd.min.js"></script>
+  <script>
+  const PARTS={
+  "service": {
+    "name": "Palvelulogistiikkatyöntekijä",
+    "required": [
+      [
+        "Logistiikka-alan työympäristössä toimiminen",
+        15
+      ],
+      [
+        "Tavaran vastaanotto ja säilyttäminen",
+        30
+      ],
+      [
+        "Tavaran keräily ja pakkaaminen",
+        30
+      ],
+      [
+        "Tavarankäsittelylaitteiden käyttö ja trukinkuljettajana työskentely",
+        25
+      ]
+    ],
+    "optional": [
+      [
+        "Dronen ohjaaminen",
+        5
+      ],
+      [
+        "Inventointi",
+        10
+      ],
+      [
+        "Kuormalavahyllyn tarkistaminen",
+        10
+      ],
+      [
+        "Tavaran lähettäminen",
+        20
+      ],
+      [
+        "Luvanvaraisten tavaroiden varastoiminen",
+        10
+      ],
+      [
+        "Terminaalissa toimiminen",
+        25
+      ],
+      [
+        "Vaarallisten aineiden käsitteleminen",
+        15
+      ],
+      [
+        "Tavaran kuljettaminen",
+        15
+      ]
+    ]
+  },
+  "bus": {
+    "name": "Linja-autonkuljettaja",
+    "required": [
+      [
+        "Logistiikka-alan työympäristössä toimiminen",
+        15
+      ],
+      [
+        "Linja-autonkuljettajana työskentely",
+        35
+      ]
+    ],
+    "optional": [
+      [
+        "Kaupunki- ja seutuliikenteen kuljettajana työskentely",
+        35
+      ],
+      [
+        "Palveluliikenteen kuljettajana työskentely",
+        35
+      ],
+      [
+        "Kaukoliikenteen kuljettajana työskentely",
+        35
+      ],
+      [
+        "Tilausliikenteen kuljettajana työskentely",
+        35
+      ],
+      [
+        "Erityisryhmien kanssa toimiminen",
+        5
+      ],
+      [
+        "Linja-autorahtina kuljetettavan tavaran käsittely",
+        15
+      ],
+      [
+        "Koulukuljetuksen kuljettajana työskentely",
+        25
+      ],
+      [
+        "Taksiliikenteen kuljettajana työskentely",
+        25
+      ],
+      [
+        "Paikallistuntemus ja reittisuunnittelu",
+        15
+      ]
+    ]
+  },
+  "heavy": {
+    "name": "Kuorma-autonkuljettaja/yhdistelmäajoneuvonkuljettaja",
+    "required": [
+      [
+        "Logistiikka-alan työympäristössä toimiminen",
+        15
+      ],
+      [
+        "Kuorma-autonkuljettajana työskentely",
+        35
+      ],
+      [
+        "Yhdistelmäajoneuvonkuljettajana työskentely",
+        35
+      ]
+    ],
+    "optional": [
+      [
+        "Kappaletavaran kuljettaminen",
+        35
+      ],
+      [
+        "Lämpösäädeltyjen elintarvikkeiden kuljettaminen",
+        35
+      ],
+      [
+        "Maasiirtokuljetuksen suorittaminen",
+        35
+      ],
+      [
+        "Tavarankäsittelylaitteiden käyttö ja trukinkuljettajana työskentely",
+        25
+      ],
+      [
+        "Työkoneen kuljettajana työskentely",
+        25
+      ],
+      [
+        "Yhdyskuntajätteiden kuljettaminen",
+        25
+      ],
+      [
+        "Kappaletavaran kuljettaminen yhdistelmäajoneuvolla",
+        35
+      ],
+      [
+        "Maatalouden tuotteiden kuljettaminen yhdistelmäajoneuvolla",
+        35
+      ],
+      [
+        "Raaka-aineiden kuljettaminen",
+        35
+      ]
+    ]
+  }
+};
+  const CRITERIA={
+  "Logistiikka-alan työympäristössä toimiminen": [
+    "selvittää työsopimuksen solmimisen perusteet",
+    "selvittää työhön liittyvät vähimmäisehdot Opiskelija aloittaa työskentelyn Opiskelija",
+    "ottaa toiminnassaan huomioon yhteisen työpaikan eri toimijoiden roolit ja vastuut",
+    "osaa tunnistaa työpaikan vaaroja ja haitallisia kuormitustekijöitä",
+    "toimii työpaikan ohjeiden ja säännösten mukaisesti",
+    "pukeutuu työturvallisuusvaatimusten mukaisesti",
+    "käyttää tarvittavia työtehtävän edellyttämiä suojaimia",
+    "esittää tarvittavat luvat ja pätevyydet",
+    "tarkistaa työtehtävässä tarvittavat varusteet ja työvälineet",
+    "ottaa työtehtävään tarkoitetun työvälineen käyttöönsä",
+    "osaa käyttää käyttöohjekirjaa",
+    "suorittaa käyttöön ottamaansa työvälineeseen toimintatarkastuksen",
+    "suorittaa tarvittavat huoltotoimenpiteet työvälineeseen",
+    "käyttää digitaalisia tiedonsiirron välineitä Opiskelija työskentelee logistiikka-alan työympäristössä turvallisesti ja tunnistaa tieto- ja työturvallisuuteen liittyvät riskit Opiskelija",
+    "noudattaa työnantajan ohjeita ja työturvallisuuteen liittyviä määräyksiä",
+    "osoittaa hallitsevansa tietoturvallisuuteen ja sosiaalisen median käyttöön työaikana liittyvät rajoitukset",
+    "arvioi työhönsä liittyviä työturvallisuusriskejä",
+    "ilmoittaa havaitsemistaan suoja- ja työvälineissä olevista puutteista",
+    "työskentelee turvallisesti ja ergonomisesti",
+    "huolehtii työympäristön järjestyksestä ja siisteydestä",
+    "tunnistaa muihin työntekijöihin kohdistuvan häirinnän ja epäasiallisen käytöksen",
+    "osaa toimia oikeiden menettelytapojen mukaisesti havaittuaan työyhteisössä työntekijöihin kohdistuvaa häirintää ja epäasiallista käytöstä",
+    "käyttäytyy siten, ettei omalla toiminallaan kohdista häirintää ja muuta epäasiallista käytöstä muihin työntekijöihin",
+    "toimii työyhteisön jäsenenä ja esimiehensä kanssa vuorovaikutustilanteissa",
+    "arvioi omia elämäntapojaan työkyvyn ylläpitämisessä",
+    "toimii osana logistista ketjua ja ymmärtää oman työnsä merkityksen ketjussa",
+    "arvioi oman työnsä ympäristö- ja laatuvaikutuksia",
+    "laatii ongelmatilanteeseen suunnitelman tilanteen korjaamiseksi",
+    "toimii ohjeiden mukaan työvälineen rikkoontuessa",
+    "hallitsee ensiavun antamisen perusteet tavallisissa ensiapua vaativissa tilanteissa",
+    "tunnistaa vaaratilanteet ja estää lisävahinkojen syntymisen",
+    "arvioi omaa kykyään toimia työtapaturma- ja liikennevahinkotilanteessa",
+    "ilmoittaa poissaolostaan, sairastumisestaan ja läheltäpiti- tai vaaratilanteesta yrityksen ohjeiden mukaisesti 9 Opiskelija toimii työtehtävän vaatimissa digitaalisissa toimintaympäristöissä Opiskelija",
+    "käyttää tietojärjestelmiä, viestintäkanavia ja viestintäteknisiä laitteita",
+    "käyttää työskentelyyn liittyviä digitaalisia laitteita",
+    "tiedostaa digitaalisten teknologioiden ja niiden käytön ympäristövaikutukset Opiskelija toimii kestävän kehityksen mukaisesti työtehtävissään Opiskelija",
+    "tunnistaa ja selvittää työpaikalla lajiteltavat jätelajit sekä kierrättää jätteet",
+    "pyrkii arvioimaan ja hallitsemaan ympäristövaikutuksiin liittyviä riskejä",
+    "tuntee eri käyttövoimaa käyttävien työvälineiden ympäristövaikutukset",
+    "vertailee käyttämäänsä työvälinettä eri käyttövoimilla toimiviin muihin vastaaviin Opiskelija toimii työtehtävissään energiatehokkaasti Opiskelija",
+    "huolehtii työvälineen kunnosta ja siistiydestä",
+    "jättää työvälineen turvalliseen paikkaan",
+    "ilmoittaa työvälineessä mahdollisesti ilmenneet viat",
+    "suorittaa tarvittavat työn lopetustoimet käyttämilleen työvälineille 10"
+  ],
+  "Kuorma-autonkuljettajana työskentely": [
+    "suorittaa B ja C -luokan ajo-oikeuden",
+    "suorittaa vaarallisten aineiden (ADR) kappaletavarakuljetuksiin oikeuttavan perusajoluvan",
+    "tarkastaa ajo-oikeuteen liittyvät luvat ja pätevyydet sekä ajoneuvon asiakirjat",
+    "käyttää henkilökohtaista digitaalisen ajopiirturin kuljettajakorttia",
+    "ottaa toiminnassaan huomioon yhteisen työpaikan eri toimijoiden roolit ja vastuut",
+    "osaa tunnistaa työpaikan vaaroja ja haitallisia kuormitustekijöitä",
+    "toimii työpaikan ohjeiden ja säännösten mukaisesti",
+    "arvioi ajo- ja työkuntonsa ja tunnistaa omaan tilaansa liittyvät riskit",
+    "tekee työnsä vastuullisesti",
+    "pukeutuu työtehtävän ja työturvallisuusvaatimusten edellyttämällä tavalla",
+    "kehittää omaa osaamistaan ja työtaitojaan",
+    "varmistaa ajoneuvon tieliikennekelpoisuuden",
+    "suorittaa kuljettajalle kuuluvat päivittäiset huolto- ja korjaustoimet",
+    "varmistaa ajoneuvon tarvitseman käyttövoiman riittävyyden työtehtävän aikana",
+    "valmistaa ajoneuvon ja kuormatilan työtehtävää varten",
+    "ylläpitää ajoneuvon ja työympäristön siisteyttä. Opiskelija kuormaa ajoneuvon oikein opiskelija",
+    "selvittää ajoneuvon kantavuuden ja kuormituskyvyn",
+    "kuormaa ajoneuvon kuormaamista koskevien säädösten mukaan Opiskelija kuljettaa ajoneuvoa piha-alueilla ja terminaaleissa opiskelija",
+    "noudattaa piha-aluetta koskevia liikennesääntöjä ja huomioi muun liikenteen",
+    "varmistaa kuormauksen ja kuljetuksen alkaessa yrityskohtaisen ohjeistuksen",
+    "noudattaa tyhjäkäyntiä koskevia säädöksiä",
+    "pysäköi ajoneuvon turvallisesti tarkoituksen mukaiseen paikkaan",
+    "pysäköitäessä varmistaa ajoneuvon paikallaan pysymisen ja lukitsee ajoneuvon. Opiskelija kuljettaa ajoneuvoa liikenteessä opiskelija",
+    "käyttää karttaohjelmia reitin suunnitteluun",
+    "käyttää ajopiirturia ja työaikaa valvovaa tai työaikaa tallentavaa järjestelmää",
+    "noudattaa liikennesääntöjä sekä olosuhteiden edellyttämää huolellisuutta ja varovaisuutta",
+    "ajaa turvallisesti, taloudellisesti ja ennakoivasti erilaisissa liikennetilanteissa ja olosuhteissa",
+    "käyttää ajoneuvon turvalaitteita säädösten mukaisesti",
+    "käyttää ajoneuvossaan olevia varusteita ja kuljettajaa avustavia järjestelmiä turvallisesti. Opiskelija toimii asiakaspalvelutilanteissa suomen-, ruotsin- tai saamenkielellä opiskelija",
+    "toimii asiakkaan kanssa vuorovaikutustilanteessa",
+    "informoi asiakasta työtehtävän edellyttämällä tavalla",
+    "käsittelee asiakasreklamaatio- tai ristiriitatilanteet",
+    "osaa käyttää sosiaalisia vuorovaikutustaitoja erilaisissa toimintaympäristöissä",
+    "käyttää työtehtävän edellyttämää digitaalista järjestelmää. Opiskelija työskentelee ammattinsa ja työpaikkansa edun mukaisesti opiskelija",
+    "on motivoitunut ja työskentelee vastuullisesti",
+    "kehittää ammattinsa arvostusta ja edistää myönteistä yrityskuvaa omalla toiminnallaan",
+    "tunnistaa omasta toiminnastaan aiheutuvat kustannukset 12",
+    "dokumentoi työaikansa ja työtehtävänsä toteutumisen laskutusta ja palkanmaksua varten. Opiskelija huomioi inhimillisten tekijöiden vaikutukset liikenne- ja työturvallisuuteen opiskelija",
+    "varmistaa työkykyisyytensä työtehtävään ja tunnistaa omaan tilaansa sekä ajoterveyteen liittyvät riskit",
+    "arvioi omien voimavarojensa riittävyyttä paineensietokykyä vaativassa työtehtävässä toimimiseen",
+    "arvioi työskentelyyn liittyviä työturvallisuusriskejä ja vaaratilanteita Opiskelija estää toiminnallaan kuljetusrikollisuutta opiskelija",
+    "valvoo ajoneuvon ja lähetysten turvallisuutta taukojen ja pysähdysten aikana",
+    "varmistaa ajoneuvon, kuormakorien- ja perälaudan lukinnan ja asennon. Opiskelija toimii ongelmatilanteissa opiskelija",
+    "osaa toimia harhaan ajettaessa rauhallisesti ja suunnitelmallisesti tilanteen korjaamiseksi",
+    "toimii ohjeiden mukaan ajoneuvon rikkoontuessa",
+    "ehkäisee toiminnallaan tapaturmia",
+    "osaa toimia hätätilanteissa sekä onnettomuuden ja sairauskohtauksen sattuessa",
+    "hallitsee ensiavun antamisen perusteet tavallisissa ensiapua vaativissa tilanteissa",
+    "tunnistaa vaaratilanteet ja estää lisävahinkojen syntymisen",
+    "ilmoittaa työtehtävän keskeytymisestä ja muutoksista",
+    "tietää toimintatavat sairastumistilanteissa",
+    "ilmoittaa ajoneuvon ja sen laitteissa olevista vioista ja puutteista. Opiskelija luovuttaa ajoneuvon työtehtävän päätteeksi. opiskelija",
+    "huolehtii ajoneuvon kunnosta ja siisteydestä",
+    "ohjeistaa työvuoron päättyessä seuraavan kuljettajan tai työnjohdon",
+    "huolehtii käyttövoiman riittävyydestä ajoneuvon seuraavaan työtehtävään",
+    "jättää ajoneuvon turvalliseen paikkaan",
+    "varmistaa ajoneuvon paikallaan pysymisen",
+    "lukitsee ajoneuvon. 13"
+  ],
+  "Kappaletavaran kuljettaminen": [
+    "suorittaa C -luokan ajo-oikeuden",
+    "suorittaa vaarallisten aineiden (ADR) kappaletavarakuljetuksiin oikeuttavan perusajoluvan",
+    "tarkistaa ajo-oikeuteen liittyvät luvat ja pätevyydet sekä ajoneuvon asiakirjat",
+    "valmistelee ja ottaa käyttöönsä kuorma-auton kappaletavarakuljetustehtävään",
+    "käyttää ajopiirturia ja työaikaa valvovaa tai työaikaa tallentavaa järjestelmää",
+    "siirtyy tarkoituksenmukaisinta reittiä kohteeseen",
+    "pysäköi kuorma-auton lastauspaikalle turvallisesti",
+    "varmistaa lastaus- ja purkuohjeistuksen",
+    "varmistaa kuorma-auton mitat ja massat",
+    "huomioi kuorma-auton-, varusteiden ja lisälaitteiden huolto- ja korjaustarpeen",
+    "varmistaa ja huolehtii työympäristön, kuorma-auton siisteydestä kuljetustehtävänsä aikana",
+    "suunnittelee kappaletavarakuljetuksen",
+    "valitsee kuljetustehtävään soveltuvan reitin. Opiskelija toimii työssään turvallisesti ja vastuullisesti Opiskelija",
+    "pukeutuu työtehtävän ja työturvallisuusvaatimusten edellyttämällä tavalla",
+    "tunnistaa työn riskitekijät ja toimii työpaikan ohjeiden sekä työturvallisuusvaatimusten mukaisesti",
+    "tunnistaa omaan tilaansa liittyvät riskit sekä niiden vaikutukset liikenne- ja työturvallisuuteen",
+    "työskentelee turvallisesti ja ergonomisesti Opiskelija lastaa ja purkaa kappaletavarakuorman Opiskelija",
+    "tarkistaa kuljetusasiakirjat ja varmistaa mahdollisen lisäohjeistuksen",
+    "käyttää kappaletavarakuljetuksissa kuormaukseen ja purkamiseen tarvittavia lisälaiteita ja välineitä",
+    "varmistaa kuorman paikallaan pysymisen säädösten edellyttämällä tavalla",
+    "kuormaa kuormatilan kuljetustaloudellisesti parhaan täyttöasteen saavuttamiksi",
+    "käyttää digitaalisia tiedonkeruujärjestelmiä ja osaa selittää niiden merkityksen tavarankuljetuksessa. Opiskelija suorittaa kappaletavarakuljetuksen Opiskelija",
+    "ottaa huomioon kuorma-auton massan ja korkeuden vaikutuksen ajoneuvon käyttäytymiseen",
+    "arvioi olosuhteet alemmalla tieverkolla ajettaessa huomioiden kuorma-auton kokonaismassan",
+    "ajaa turvallisesti, taloudellisesti ja ennakoivasti erilaisissa liikennetilanteissa",
+    "noudattaa liikennesääntöjä",
+    "huomioi muun liikenteen ajaen ennakoivasti",
+    "toimii ohjeiden mukaisesti aikataulun- ja ajoreitin osalta",
+    "tiedottaa tai varmistaa asiakkaan tiedonsaannin myös poikkeustilanteesta",
+    "pysäköi kuorma-auton turvalliseen paikkaan",
+    "osaa selvittää milloin, miksi ja missä lepotauko pidetään",
+    "hallitsee ajankäytön työskentelyssään. Opiskelija tekee yhteistyötä kappaletavarakuljetukseen liittyvien toimijoiden kanssa Opiskelija",
+    "osaa toimia reklamaatiotilanteissa",
+    "osaa kertoa yrityksen käytänteet kuljetusvahingoissa ja tavarankuljetukseen liittyvät korvausvastuut",
+    "toimii vuorovaikutuksessa asiakkaiden ja muiden kuljettajien sekä työntekijöiden kanssa 15",
+    "luo myönteistä yrityskuvaa omalla toiminnallaan. Opiskelija lopettaa kappaletavarakuljetustehtävän Opiskelija",
+    "tekee tarvittavat ajon lopetustoimet kuorma-autolle",
+    "varmistaa kuorma-auton paikallaan pysymisen ja lukitsemisen",
+    "tekee tarvittavat kirjaukset työajasta työvuoron päättyessä",
+    "osaa tehdä vikailmoituksen."
+  ],
+  "Lämpösäädeltyjen elintarvikkeiden kuljettaminen": [
+    "suorittaa C -luokan ajo-oikeuden",
+    "tarkastaa ajo-oikeuteen liittyvät luvat ja pätevyydet sekä ajoneuvon asiakirjat",
+    "osaa käsitellä pakkaamattomia ja helposti pilaantuvia elintarvikkeita elintarvikealalla vaadittavan hygieniaosaamisen mukaisesti",
+    "valmistelee ja ottaa käyttöönsä kuorma-auton lämpösäädellyn elintarvikekuljetustehtävään",
+    "varmistaa lämpösäädeltyyn elintarvikekuljetukseen tarvittavien varusteiden kunnon",
+    "varmistaa ja huolehtii työympäristön ja kuorma-auton siisteydestä kuljetustehtävänsä aikana",
+    "käyttää ajopiirturia ja työaikaa valvovaa tai työaikaa tallentavaa järjestelmää",
+    "pysäköi kuorma-auton lastauspaikalle turvallisesti",
+    "varmistaa kuljetuslämpötilan, lastaus- ja purkuohjeistuksen",
+    "valmistelee kuorma-auton lastausta ja purkua varten",
+    "varmistaa tuotteiden määrän ja yhteensopivuuden",
+    "säätää kuormatilan kuljetuslämpötilan ja valvoo sitä kuljetuksen ajan",
+    "suunnittelee lämpösäädellyn elintarvikekuljetuksen",
+    "valitsee kuljetustehtävään soveltuvan reitin. Opiskelija toimii työssään turvallisesti ja vastuullisesti Opiskelija",
+    "pukeutuu työtehtävän ja työturvallisuusvaatimusten edellyttämällä tavalla",
+    "tunnistaa työn riskitekijät ja toimii työpaikan ohjeiden sekä työturvallisuusvaatimusten mukaisesti",
+    "tunnistaa omaan tilaansa liittyvät riskit sekä niiden vaikutukset liikenne- ja työturvallisuuteen",
+    "työskentelee turvallisesti ja ergonomisesti Opiskelija lastaa ja purkaa lämpösäädellyn elintarvikekuljetuksen Opiskelija",
+    "tarkistaa kuljetusasiakirjat ja varmistaa mahdollisen lisäohjeistuksen",
+    "varmistaa kuormakorin kylmälaitteiden ja tasojen kunnon",
+    "etsii kylmälaitteiden vikakoodin häiriötilanteessa",
+    "ennakoi kuljetuslämpötilan lastauksen valmistelussa",
+    "huomioi ilmanvirtauksen kuormatilassa",
+    "varmistaa kuorman paikallaan pysymisen säädösten edellyttämällä tavalla",
+    "kuormaa kuormatilan kuljetustaloudellisesti parhaan täyttöasteen saavuttamiksi",
+    "varmistaa kuorman purkujärjestyksen kuljetustaloudellisesti",
+    "käyttää lämpösäädellyn elintarvikekuljetuksissa purkamiseen tarvittavia lisälaitetta ja välinettä.",
+    "käyttää digitaalisia tiedonkeruujärjestelmiä ja osaa selittää niiden merkityksen tavarankuljetuksessa Opiskelija suorittaa lämpösäädellyn elintarvikekuljetuksen Opiskelija 17",
+    "ottaa huomioon kuorma-auton massan ja korkeuden vaikutuksen ajoneuvon käyttäytymiseen",
+    "arvioi olosuhteet alemmalla tieverkolla ajettaessa huomioiden kuorma-auton kokonaismassan",
+    "ajaa turvallisesti, taloudellisesti ja ennakoivasti erilaisissa liikennetilanteissa",
+    "noudattaa liikennesääntöjä",
+    "huomioi muun liikenteen ajaen ennakoivasti",
+    "tunnistaa muuttuvat olosuhteet ja varautuu niihin",
+    "tiedottaa tai varmistaa asiakkaan tiedonsaannin poikkeustilanteesta",
+    "osaa selvittää milloin, miksi ja missä lepotauko pidetään",
+    "hallitsee ajankäytön lämpösäädellyssä elintarvikekuljetustehtävässä. Opiskelija tekee yhteistyötä lämpösäädeltyyn elintarvikekuljetukseen liittyvien toimijoiden kanssa Opiskelija",
+    "kehittää ammattinsa arvostusta ja edistää myönteistä yrityskuvaa omalla toiminnallaan",
+    "osaa toimia reklamaatiotilanteissa",
+    "osaa kertoa yrityksen käytänteet kuljetusvahingoissa ja tavarankuljetukseen liittyvät korvausvastuut",
+    "toimii vuorovaikutuksessa asiakkaiden ja muiden kuljettajien sekä työntekijöiden kanssa Opiskelija lopettaa lämpösäädellyn elintarvikekuljetustehtävän Opiskelija",
+    "tekee tarvittavat ajon lopetustoimet kuorma-autolle",
+    "varmistaa kuorma-auton paikallaan pysymisen ja lukitsemisen",
+    "tekee kirjaukset työajasta työvuoron päättyessä",
+    "osaa tehdä vikailmoituksen. 18"
+  ],
+  "Maasiirtokuljetuksen suorittaminen": [
+    "suorittaa C -luokan ajo-oikeuden",
+    "tunnistaa tiellä tehtäviin töihin liittyvät riskit ja osaa varautua niihin",
+    "tarkastaa ajo-oikeuteen liittyvät luvat ja pätevyydet sekä ajoneuvon asiakirjat",
+    "valmistelee kuorma-auton maasiirtokuljetustehtävään ja ottaa ajoneuvon käyttöönsä",
+    "varmistaa maasiirtokuljetukseen tarvittavien varusteiden kunnon ja toimintavalmiuden",
+    "huomioi kuorma-auton, varusteiden ja lisälaitteiden huolto- ja korjaustarpeen",
+    "käyttää ajopiirturia ja työaikaa valvovaa tai työaikaa tallentavaa järjestelmää",
+    "pysäköi kuorma-auton lastauspaikalle turvallisesti",
+    "selvittää toimitettavan maa-aineslajin määrän",
+    "varmistaa lastaus- ja kippausohjeistuksen",
+    "varmistaa ja huolehtii työympäristön ja ajoneuvon siisteydestä kuljetustehtävänsä aikana",
+    "suunnittelee kuljetukselle aikataulun",
+    "valitsee kuljetusohjeiden mukaan sopivimmat reitit. Opiskelija toimii työssään turvallisesti ja vastuullisesti Opiskelija",
+    "pukeutuu työtehtävän ja työturvallisuusvaatimusten edellyttämällä tavalla",
+    "tunnistaa työn riskitekijät ja toimii työpaikan ohjeiden sekä työturvallisuusvaatimusten mukaisesti",
+    "tunnistaa omaan tilaansa liittyvät riskit sekä niiden vaikutukset liikenne- ja työturvallisuuteen",
+    "työskentelee turvallisesti ja ergonomisesti Opiskelija lastaa maa-aineksen Opiskelija",
+    "varmistaa maaston kantavuuden kuorman lastauksen aikana",
+    "lastaa työkoneella ajoneuvon kantavuuden huomioiden",
+    "peittää kuormatilan ja varmistaa kuormauksen lainmukaisuuden",
+    "hallitsee lastauksessa ja purkamisessa käytettävän ajan käytön. Opiskelija suorittaa maasiirtokuljetuksen Opiskelija",
+    "ottaa huomioon kuorma-auton massan vaikutuksen reittivalintaan ja ajo-ominaisuuksiin",
+    "arvioi olosuhteet alemmalla tieverkolla ajettaessa",
+    "ajaa turvallisesti, taloudellisesti ja ennakoivasti erilaisissa liikennetilanteissa",
+    "havainnoi tiestön kuntoa raportoiden siitä",
+    "noudattaa liikennesääntöjä",
+    "huomioi muun liikenteen ajaen ennakoivasti",
+    "tunnistaa muuttuvat olosuhteet ja varautuu niihin",
+    "pysäköi tarvittaessa kuorma-auton turvalliseen paikkaan",
+    "suunnittelee lepotaukojen pitopaikat ja ajat ajotehtävän yhteyteen",
+    "hallitsee ajankäytön maa-aineskuljetustehtävässä. Opiskelija purkaa maa-aineksen Opiskelija",
+    "varmistaa maaston kantavuuden purkutapahtuman aikana",
+    "suorittaa maa-aineksen purkamisen kippaamalla",
+    "varmistaa tiellä ja lastin purkualueella liikkujien turvallisuuden ja tarvittavan opastuksen",
+    "valitsee turvallisen paikan kasetoinnin suorittamiseen liikennöidyillä alueella",
+    "eliminoi ajoneuvon aiheuttamat haitat ja vahingot ympäristölle",
+    "tunnistaa eri maa-aineslajeja ja niiden ominaispainoja",
+    "hallitsee lastauksessa ja purkamisessa käytettävän ajan käytön. 20 Opiskelija tekee yhteistyötä maasiirtokuljetukseen liittyvien toimijoiden kanssa Opiskelija",
+    "osaa toimia reklamaatiotilanteissa",
+    "osaa kertoa yrityksen käytänteet kuljetusvahingoissa",
+    "toimii vuorovaikutuksessa asiakkaiden ja muiden kuljettajien sekä työntekijöiden kanssa",
+    "luo myönteistä yrityskuvaa omalla toiminnallaan. Opiskelija lopettaa maasiirtokuljetustehtävän Opiskelija",
+    "tekee ajon lopetustoimet kuorma-autolle",
+    "varmistaa kuorma-auton paikallaan pysymisen ja lukitsemisen",
+    "tekee kirjaukset työajasta työvuoron päättyessä",
+    "osaa tehdä vikailmoituksen."
+  ],
+  "Dronen ohjaaminen": [
+    "perehtyy Drone-ilma-aluksen lennättämistä koskeviin säädöksiin",
+    "suorittaa Drone-ilma-aluksen lennättämistä koskevan A1/A3-verkkoteoriakokeen",
+    "varmistaa käyttöönottaessaan dronen ilma-alusluokan",
+    "valmistelee dronen tehtävää varten",
+    "tarkistaa dronen rakenteen ja käytettävät voimanlähteet",
+    "koelennättää drone -ilma-aluksen",
+    "määrittelee drone -ilma-aluksen lentokelpoisuuden. Opiskelija osaa ohjata Dronea Opiskelija",
+    "hallitsee drone -ilma-aluksen ohjaamisen ja lennättämisen",
+    "ohjaa ja lennättää miehittämätöntä ilma-alusta lainsäädännön edellyttämällä tavalla",
+    "huolehtii omasta ja ryhmän työturvallisuudesta Opiskelija osaa ohjata Dronea lentoturvallisesti Opiskelija",
+    "raportoi poikkeamista",
+    "käyttää organisaation palautejärjestelmää",
+    "ottaa huomioon työssään lentoturvallisuuteen ja inhimillisiin tekijöihin vaikuttavat asiat",
+    "toimii ilmailun eettisten arvojen mukaisesti",
+    "pitää työympäristön siistinä ja järjestyksessä Opiskelija osaa ohjata Dronea erilaisissa käyttötarkoituksissa Opiskelija",
+    "ohjaa Drone -ilma-alusta saamansa ohjeistuksen mukaan laatudokumentoinnissa, työmaalogistiikan suunnittelussa tai työturvallisuuden katselmuksissa Opiskelija lopettaa Dronen ohjaamisen Opiskelija",
+    "ohjaa Drone -ilma-aluksen alas turvallisesti",
+    "valmistelee Drone -ilma-aluksen jatkokäytön",
+    "tallentaa Drone -ilma-aluksella kuvatun tallenteen 29"
+  ],
+  "Tavarankäsittelylaitteiden käyttö ja trukinkuljettajana työskentely": [
+    "tarkistaa ja arvioi tavarankäsittelylaitteiden työturvallisuuden ja toimivuuden",
+    "tuntee käyttämänsä tavarankäsittelylaitteen käyttöön liittyvän teknisen ohjeistuksen",
+    "arvioi tavarankäsittelylaitteen käyttökunnon ja informoi esimiestä vioista ja toimintapuutteista Opiskelija toimii työssään turvallisesti ja vastuullisesti Opiskelija",
+    "pukeutuu työtehtävän ja työturvallisuusvaatimusten edellyttämällä tavalla",
+    "tunnistaa työn riskitekijät ja toimii työpaikan ohjeiden sekä työturvallisuusvaatimusten mukaisesti",
+    "tunnistaa omaan tilaansa liittyvät riskit sekä niiden vaikutukset työturvallisuuteen",
+    "työskentelee turvallisesti ja ergonomisesti Opiskelija käyttää tavarankäsittelylaitetta Opiskelija",
+    "käyttää tavarankäsittelylaitteita tavaran käsittelyssä oikein",
+    "noudattaa tavarankäsittelylaitteen käyttöön liittyviä ohjeita",
+    "selvittää tavarankäsittelylaitteen käyttöön liittyvät vastuunsa ja velvollisuutensa",
+    "suorittaa tavaran siirtämisen",
+    "varmistaa käyttämänsä tavarankäsittelylaitteen käyttövoiman riittävyyden suunniteltuun työtehtävään",
+    "työskentelee kustannustehokkaasti",
+    "sijoittaa tavarankäsittelylaitteen sallittuun paikkaan Opiskelija tarkistaa trukin toimintakunnon ennen käyttöönottoa Opiskelija",
+    "tarkistaa ja arvioi trukin työturvallisuuden ja toimivuuden",
+    "varmistaa trukin käyttövoiman riittävyyden suunniteltuun työtehtävään",
+    "varmistaa trukin nostokapasiteetin ja painopiste-etäisyyden muutoksen vaikutuksen taakan nostoon",
+    "selvittää trukin määräaikaistarkastuksen käytännön",
+    "käyttää digitaalisia tiedonsiirron välineitä Opiskelija käyttää trukkia tavaran käsittelyssä Opiskelija",
+    "selvittää trukille sallitut reitit ja reiteillä liikkuvat muut laitteet",
+    "säätää ergonomisen ajoasennon ennen tavaran käsittelyn aloittamista",
+    "noudattaa trukin käyttöön liittyviä ohjeita",
+    "selvittää trukin kuljettajana toimimiseensa liittyvät vastuunsa ja velvollisuutensa",
+    "työskentelee korkeakeräilijä-, vastapaino-, tukipyörä- tai työntömastotrukilla turvallisesti",
+    "pinoaa käsiteltävät tavarat trukilla",
+    "suorittaa tavaran hyllytyksen trukilla",
+    "suorittaa ajoneuvon kuormatilan lastauksen tai purkauksen",
+    "työskentelee turvallisesti ja kustannustehokkaasti Opiskelija suorittaa trukin käytön liittyvät lopettamistoimenpiteet Opiskelija",
+    "huolehtii toimintakunnosta, siisteydestä sekä käyttövoiman riittävyydestä ja tekee täydennykset sekä vikailmoitukset",
+    "jättää trukin ohjeiden mukaiseen ja turvalliseen paikkaan 35"
+  ],
+  "Työkoneen kuljettajana työskentely": [
+    "suorittaa T -luokan ajo-oikeuden",
+    "tarkastaa ajo-oikeuteen liittyvät luvat ja pätevyydet sekä työkoneen asiakirjat",
+    "tarkistaa työkoneen toimintakunnon ja turvallisuuden ennen käyttöönottoa",
+    "valitsee oikeat nesteet ja suorittaa nesteiden lisäyksen",
+    "tarkastaa työkoneen huoltotarpeen ennen käyttöönottoa",
+    "arvioi työkoneessa ilmenneiden vikojen ja puutteiden vaikutuksen vahinkoriskiin työkoneen käyttöönotossa ja suoritettavissa työtehtävässä",
+    "huolehtia koneen siisteydestä ja puhtaudesta",
+    "osaa valita ja kiinnittää työtehtävän mukaiset lisävarusteet",
+    "merkitsee työohjeiden mukaan työskentelyalueen. Opiskelija toimii työssään turvallisesti ja vastuullisesti Opiskelija",
+    "pukeutuu työtehtävän ja työturvallisuusvaatimusten edellyttämällä tavalla",
+    "tunnistaa työn riskitekijät ja toimii työpaikan ohjeiden sekä työturvallisuusvaatimusten mukaisesti",
+    "tunnistaa omaan tilaansa liittyvät riskit sekä niiden vaikutukset liikenne- ja työturvallisuuteen",
+    "työskentelee turvallisesti ja ergonomisesti Opiskelija aloittaa työkoneen käytön Opiskelija",
+    "koekäyttää työkoneen hydraulisten laitteiden toimivuuden ennen varsinaista käyttöä",
+    "suorittaa käyttöohjekirjan ohjeiden mukaan työkoneen ja lisälaitteiden rasvauksen",
+    "säätää kuljettajan ajo- ja työasennon itselleen sopivaksi ja ergonomiseksi",
+    "huomioi olosuhteiden ja kelin vaikutuksen työskentelyyn työkoneella. Opiskelija työskentelee työkoneella Opiskelija",
+    "varmistaa liikenne- ja työturvallisuuden sekä käyttää varoitusvaloja työskentelyn aikana",
+    "käyttää työkoneen laitteita annettujen ohjeiden mukaan",
+    "varmistaa työkoneen liikkumisalueen kantavuuden",
+    "tekee työkoneella perustehtäviä",
+    "käyttää henkilökohtaisia suojavälineitä ja noudattaa työturvallisuusohjeita",
+    "työskentelee taloudellisesti ja tarkoituksenmukaisesti",
+    "suorittaa nostot ja laskut kuormauslaitteella turvallisesti",
+    "toimii merkinantajana nostoissa",
+    "osaa kalibroida työkoneen vaa´an",
+    "varmistaa taakan painon ja vertaa sitä työkoneen ominaisuuksiin",
+    "ottaa huomioon kuormattavan kohteen kantavuuden",
+    "työskentelee yhteistyössä muiden alueen toimijoiden kanssa. Opiskelija lopettaa työkoneella työskentelyn Opiskelija",
+    "pysäköi työkoneen turvallisesti",
+    "noudattaa työkoneen turvallisuusohjeita lisälaitteiden irrottamisessa",
+    "varmistaa jätettyjen lisälaitteiden paikan turvallisuuden",
+    "siistii työkoneen",
+    "ilmoittaa työjohtoon havaitsemistaan puutteista ja vioista. 37"
+  ],
+  "Yhdyskuntajätteiden kuljettaminen": [
+    "suorittaa C -luokan ajo-oikeuden",
+    "tarkastaa ajo-oikeuteen liittyvät luvat ja pätevyydet sekä kuorma-auton asiakirjat",
+    "valmistelee ja ottaa käyttöönsä yhdyskuntajätekuljetustehtävään soveltuvan ajoneuvon",
+    "huomioi kuorma-auton, jätteen keräilyyn ja kuljetukseen tarkoitettujen päällilaitteiden huolto- ja korjaus tarpeen",
+    "käyttää ajopiirturia ja työaikaa valvovaa tai työaikaa tallentavaa järjestelmää",
+    "valmistelee kuorma-auton lastausta ja purkua varten",
+    "varmistaa lastaus- ja purkuohjeistuksen",
+    "huolehtii työympäristön ja ajoneuvon siisteydestä kuljetustehtävän aikana",
+    "käyttää kuljetuksen suunnittelussa jäteyhtiön kuljetuksenohjausjärjestelmää",
+    "valitsee yhdyskuntajätekuljetustehtävään soveltuvan reitin. Opiskelija toimii työssään turvallisesti ja vastuullisesti Opiskelija",
+    "pukeutuu työtehtävän ja työturvallisuusvaatimusten edellyttämällä tavalla",
+    "tunnistaa työn riskitekijät ja toimii työpaikan ohjeiden sekä työturvallisuusvaatimusten mukaisesti",
+    "tunnistaa omaan tilaansa liittyvät riskit sekä niiden vaikutukset liikenne- ja työturvallisuuteen",
+    "työskentelee turvallisesti ja ergonomisesti Opiskelija suorittaa yhdyskuntajätekuorman keräilyn Opiskelija",
+    "varmistaa piha-alueilla muiden liikkujien turvallisuuden",
+    "tunnistaa jätejakeet",
+    "lastaa kuorma-auton ja huomioi sen kantavuuden",
+    "kerää oikeat jakeet niille tarkoitettuun ajoneuvon tilaan",
+    "tekee raportin keräilyyn liittyvistä poikkeuksista. Opiskelija suorittaa yhdyskuntajätekuljetuksen Opiskelija",
+    "tunnistaa muuttuvat olosuhteet ja varautuu niihin",
+    "ajaa turvallisesti, taloudellisesti ja ennakoivasti erilaisissa liikennetilanteissa",
+    "noudattaa liikennesääntöjä",
+    "toimii ohjeiden mukaisesti aikataulun- ja ajoreitin osalta",
+    "purkaa jätejakeet oikein",
+    "varmistaa asiakkaan tiedonsaannin poikkeustilanteesta",
+    "osaa selvittää milloin, miksi ja missä lepotauko pidetään",
+    "pysäköi tarvittaessa ajoneuvon turvalliseen paikkaan",
+    "hallitsee ajankäytön yhdyskuntajätekuljetustehtävässä. Opiskelija tekee yhteistyötä yhdyskuntajätekuljetukseen liittyvien toimijoiden kanssa 41 Opiskelija",
+    "osaa toimia reklamaatiotilanteissa",
+    "osaa kertoa yrityksen käytänteet kuljetusvahingoissa",
+    "toimii vuorovaikutuksessa asiakkaiden ja muiden kuljettajien sekä työntekijöiden kanssa",
+    "luo myönteistä yrityskuvaa omalla toiminnallaan. Opiskelija lopettaa yhdyskuntajätekuljetustehtävän Opiskelija",
+    "tekee ajon lopetustoimet kuorma-autolle",
+    "varmistaa kuorma-auton siisteyden",
+    "varmistaa kuorma-auton paikallaan pysymisen ja lukitsemisen",
+    "tekee kirjaukset työajasta työvuoron päättyessä",
+    "osaa tehdä vikailmoituksen."
+  ],
+  "Linja-autonkuljettajana työskentely": [
+    "suorittaa B ja D -luokan ajo-oikeuden",
+    "tarkastaa ajo-oikeuteen liittyvät luvat ja pätevyydet sekä ajoneuvon asiakirjat",
+    "käyttää henkilökohtaista digitaalisen ajopiirturin kuljettajakorttia",
+    "ottaa toiminnassaan huomioon yhteisen työpaikan eri toimijoiden roolit ja vastuut",
+    "osaa tunnistaa työpaikan vaaroja ja haitallisia kuormitustekijöitä",
+    "toimii työpaikan ohjeiden ja säännösten mukaisesti",
+    "arvioi ajo- ja työkuntonsa ja tunnistaa omaan tilaansa liittyvät riskit",
+    "tekee työnsä vastuullisesti",
+    "pukeutuu työtehtävän ja työturvallisuusvaatimusten edellyttämällä tavalla",
+    "kehittää omaa osaamistaan ja työtaitojaan",
+    "varmistaa ajoneuvon tieliikennekelpoisuuden",
+    "suorittaa kuljettajalle kuuluvat päivittäiset huolto- ja korjaustoimet",
+    "varmistaa ajoneuvon tarvitseman käyttövoiman riittävyyden työtehtävän aikana",
+    "valmistaa ajoneuvon kuormatilan ja matkustamon työtehtävää varten",
+    "ylläpitää ajoneuvon ja työympäristön siisteyttä. Opiskelija kuormaa ajoneuvon oikein Opiskelija",
+    "selvittää ajoneuvon kantavuuden, kuormituskyvyn ja sallitut matkustajamäärät",
+    "kuormaa ajoneuvon kuormaamista koskevien säädösten mukaan Opiskelija kuljettaa ajoneuvoa piha-alueilla ja matkustajaterminaaleissa Opiskelija",
+    "noudattaa piha-aluetta koskevia liikennesääntöjä ja huomioi muun liikenteen",
+    "varmistaa kuormauksen ja kuljetuksen alkaessa yrityskohtaisen ohjeistuksen",
+    "noudattaa tyhjäkäyntiä koskevia säädöksiä",
+    "pysäköi ajoneuvon turvallisesti tarkoituksen mukaiseen paikkaan",
+    "pysäköitäessä varmistaa ajoneuvon paikallaan pysymisen ja lukitsee ajoneuvon Opiskelija kuljettaa ajoneuvoa liikenteessä Opiskelija",
+    "käyttää karttaohjelmia reitin suunnitteluun",
+    "käyttää ajopiirturia ja työaikaa valvovaa tai työaikaa tallentavaa järjestelmää",
+    "noudattaa liikennesääntöjä sekä olosuhteiden edellyttämää huolellisuutta ja varovaisuutta",
+    "ajaa turvallisesti, taloudellisesti ja ennakoivasti erilaisissa liikennetilanteissa ja olosuhteissa",
+    "käyttää ajoneuvon turvalaitteita säädösten mukaisesti",
+    "käyttää ajoneuvossaan olevia varusteita ja kuljettajaa avustavia järjestelmiä turvallisesti. Opiskelija toimii asiakaspalvelutilanteissa suomen-, ruotsin- tai saamenkielellä Opiskelija",
+    "kehittää ammattinsa arvostusta ja edistää myönteistä yrityskuvaa omalla toiminnallaan",
+    "toimii asiakkaan kanssa vuorovaikutustilanteessa",
+    "käyttäytyy kohteliaasti ja kohtelee kaikkia asiakkaita tasapuolisesti ja ennakkoluulottomasti",
+    "informoi asiakasta työtehtävän edellyttämällä tavalla",
+    "käsittelee asiakasreklamaatio- tai ristiriitatilanteet",
+    "osaa käyttää sosiaalisia vuorovaikutustaitoja erilaisissa toimintaympäristöissä",
+    "käyttää työtehtävän edellyttämää digitalista järjestelmää. Opiskelija työskentelee ammattinsa ja työpaikkansa edun mukaisesti Opiskelija 51",
+    "on motivoitunut ja työskentelee vastuullisesti",
+    "kehittää ammattinsa arvostusta ja edistää myönteistä yrityskuvaa omalla toiminnallaan",
+    "tunnistaa omasta toiminnastaan aiheutuvat kustannukset",
+    "dokumentoi työaikansa ja työtehtävänsä toteutumisen laskutusta ja palkanmaksua varten. Opiskelija huomioi inhimillisten tekijöiden vaikutukset liikenne- ja työturvallisuuteen Opiskelija",
+    "varmistaa työkykyisyytensä työtehtävään ja tunnistaa omaan tilaansa sekä ajoterveyteen liittyvät riskit",
+    "arvioi omien voimavarojensa riittävyyttä paineensietokykyä vaativassa työtehtävässä toimimiseen",
+    "arvioi työskentelyyn liittyviä työturvallisuusriskejä ja vaaratilanteita Opiskelija estää toiminnallaan kuljetusrikollisuutta Opiskelija",
+    "valvoo ajoneuvon, matkatavaroiden ja lähetysten turvallisuutta taukojen ja pysähdysten aikana",
+    "varmistaa ajoneuvon ja matkatavaraluukkujen lukinnan ja asennon. Opiskelija toimii ongelmatilanteissa Opiskelija",
+    "varmistaa ajoneuvon turvavarusteiden olemassaolon, käytön ja kunnon",
+    "osaa toimia harhaan ajettaessa rauhallisesti ja suunnitelmallisesti tilanteen korjaamiseksi",
+    "toimii ohjeiden mukaan ajoneuvon rikkoontuessa ja evakuointitilanteessa",
+    "ehkäisee toiminnallaan tapaturmia",
+    "toimii konfliktitilanteissa rauhallisesti, kuuntelee asiakasta ja ohjeistaa asiakasta jatkotoimenpiteisiin",
+    "osaa toimia hätätilanteessa sekä onnettomuuden ja sairaskohtauksen sattuessa",
+    "hallitsee ensiavun antamisen perusteet tavallisissa ensiapua vaativissa tilanteissa",
+    "tunnistaa vaaratilanteet ja estää lisävahinkojen syntymisen",
+    "ilmoittaa työtehtävän keskeytymisestä ja muutoksista",
+    "tietää toimintatavat sairastumistilanteissa",
+    "havainnoi vahinkopaikalla vahinkoilmoitukseen tarvittavat asiat ja osaa täyttää vahinkoilmoituksen Opiskelija luovuttaa ajoneuvon työtehtävän päätteeksi Opiskelija",
+    "huolehtii ajoneuvon kunnosta ja siisteydestä",
+    "ohjeistaa työvuoron päättyessä seuraavan kuljettajan tai työnjohdon",
+    "huolehtii käyttövoiman riittävyydestä ajoneuvon seuraavaan työtehtävään",
+    "jättää ajoneuvon turvalliseen paikkaan",
+    "varmistaa ajoneuvon paikallaan pysymisen",
+    "lukitsee ajoneuvon. 52"
+  ],
+  "Kaupunki- ja seutuliikenteen kuljettajana työskentely": [
+    "suorittaa D -luokan ajo-oikeuden",
+    "tarkistaa ajo-oikeuteen liittyvät luvat ja pätevyydet sekä ajoneuvon asiakirjat",
+    "varmistaa linja-auton liikennekelpoisuuden ja varustaa sen työtehtävää varten",
+    "paikantaa mahdolliset ajoneuvon laitteiden viat ja ilmoittaa niistä ohjeiden mukaisesti",
+    "käyttää linjakilpiä kuljetustehtävän mukaisesti",
+    "noudattaa työaikaa sekä ajo- ja lepoaikoja koskevia säädöksiä",
+    "käyttää ajopiirturia ja työaikaa valvovaa tai työaikaa tallentavaa järjestelmää",
+    "käyttää työpaikan digitaalisia laitteita ja viestintäkanavia",
+    "hallitsee ajankäytön ja siirtyy tarkoituksenmukaisinta reittiä linjan aloitukseen. Opiskelija toimii työssään turvallisesti ja vastuullisesti Opiskelija",
+    "pukeutuu työtehtävän ja työturvallisuusvaatimusten edellyttämällä tavalla",
+    "tunnistaa työn riskitekijät ja toimii työpaikan ohjeiden sekä työturvallisuusvaatimusten mukaisesti",
+    "tunnistaa omaan tilaansa liittyvät riskit sekä niiden vaikutukset liikenne- ja työturvallisuuteen",
+    "työskentelee turvallisesti ja ergonomisesti",
+    "estää lisävahinkojen synnyn ja opastaa matkustajia poikkeustilanteissa sekä ottaa huomioon matkustajien ja muiden turvallisuuden Opiskelija ajaa linja-autoa kaupunki- tai seutuliikenteessä Opiskelija",
+    "opastaa asiakasta linjavuoron vaihdossa sekä keskeisimpiin asiakaskohteisiin",
+    "hallitsee alueella käytettävän lippujärjestelmän ja lipunmyynti-/käsittelylaitteen",
+    "käyttää vuorolle kuuluvia pysäkkejä",
+    "ajaa määritellyn reitin aikataulun mukaisesti",
+    "tuntee kuljetuksen tilaajan asettamat sanktioperusteet",
+    "ajaa pysäkille huomioiden turvallisuuden, asiakkaat ja muun liikenteen",
+    "toimii paikallisliikenteen terminaalissa ja muun liikenteen yhteyspysäkeillä turvallisesti ja joustavasti",
+    "huomioi linja-auton mitat, massat ja sallitun matkustajamäärän",
+    "hyödyntää ajoneuvon varusteita, toimintoja ja ominaisuuksia ajotavassa pyrkien energiatehokkuuteen",
+    "käyttää ajoneuvossaan olevia kuljettajaa avustavia järjestelmiä turvallisesti ja tunnistaa niihin mahdollisesti liittyvät riskit ja erityispiirteet",
+    "ajaa turvallisesti, taloudellisesti ja ennakoivasti erilaisissa liikennetilanteissa",
+    "noudattaa liikennesääntöjä sekä olosuhteiden edellyttämää huolellisuutta ja varovaisuutta.",
+    "huomioi vauriotilanteessa oleelliset, kirjattavat asiat ja osaa tehdä vaurioilmoituksen Opiskelija toimii asiakaspalvelutilanteissa suomen, ruotsin tai saamen kielellä Opiskelija",
+    "kehittää ammattinsa arvostusta ja edistää myönteistä yrityskuvaa omalla toiminnallaan",
+    "käyttäytyy kohteliaasti ja kohtelee kaikkia asiakkaita tasapuolisesti ja ennakkoluulottomasti",
+    "huomioi työskentelyssään erilaisten asiakkaiden tarpeet ja turvallisuuden",
+    "tunnistaa asiakkaan pysäkiltä ja toimii kohteliaasti",
+    "avustaa asiakasta matkatavaroiden kanssa",
+    "tiedottaa asiakasta työtehtävän edellyttämällä tavalla",
+    "huolehtii järjestyksen ylläpitämisestä",
+    "huolehtii matkustamon lämpötilasta ja siisteydestä työtehtävän aikana",
+    "opastaa asiakasta reklamaatiotilanteessa ja käsittelee ristiriitatilanteita Opiskelija toimii tauon aikana 54 Opiskelija",
+    "selvittää vuorossa olevat tauot ja mahdolliset linjan vaihtojen käytänteet",
+    "huolehtii siitä, että tauko täyttää lainsäädännön vaatimukset",
+    "pysäköi linja-auton ohjeen mukaiseen ja turvalliseen paikkaan",
+    "tekee tauolla työssä jaksamiseen vaikuttavia toimia ja ymmärtää tauon merkityksen",
+    "saapuu tauolta vuoroon oikeaan aikaan ja paikkaan Opiskelija päättää työvuoron Opiskelija",
+    "jättää linja-auton ohjeiden mukaiseen ja turvalliseen paikkaan",
+    "varmistaa linja-auton paikallaan pysymisen ja lukitsemisen",
+    "huolehtii ajoneuvon kunnosta ja siisteydestä ja tekee tarvittavat ajon lopetustoimet sekä vikailmoitukset",
+    "tekee tarvittavat vuoron lopetustoimet lippujärjestelmään liittyen",
+    "tekee tarvittavat kirjaukset työvuorosta",
+    "tekee tilityksen yrityksen ohjeiden mukaisesti",
+    "ohjeistaa työvuoron päättyessä seuraavan kuljettajan tai työnjohdon",
+    "tarkastaa mahdolliset löytötavarat ja toimittaa ne oikeaan paikkaan tuntien niitä koskevat säädökset 55"
+  ],
+  "Palveluliikenteen kuljettajana työskentely": [
+    "suorittaa D1-luokan ajo-oikeuden",
+    "tarkistaa ajo-oikeuteen liittyvät luvat ja pätevyydet sekä ajoneuvon asiakirjat",
+    "varmistaa ajoneuvon liikennekelpoisuuden ja varustaa sen työtehtävää varten",
+    "paikantaa mahdolliset viat ja ilmoittaa niistä ohjeiden mukaisesti",
+    "noudattaa työaikaa sekä ajo- ja lepoaikoja koskevia säädöksiä",
+    "käyttää ajopiirturia ja työaikaa valvovaa tai työaikaa tallentavaa järjestelmää",
+    "käyttää linjakilpeä kuljetustehtävän mukaisesti",
+    "osaa käyttää työpaikan digitaalisia laitteita ja viestintäkanavia Opiskelija toimii työssään turvallisesti ja vastuullisesti Opiskelija",
+    "pukeutuu työtehtävän ja työturvallisuusvaatimusten edellyttämällä tavalla",
+    "tunnistaa työn riskitekijät ja toimii työpaikan ohjeiden sekä työturvallisuusvaatimusten mukaisesti",
+    "tunnistaa omaan tilaansa liittyvät riskit sekä niiden vaikutukset liikenne- ja työturvallisuuteen",
+    "työskentelee turvallisesti ja ergonomisesti Opiskelija suunnittelee palveluliikenteen kuljetuksen Opiskelija",
+    "ottaa kuljetuksen vastaan välitys-/tilausjärjestelmää käyttäen",
+    "aikatauluttaa kuljetuksen",
+    "sopii asiakkaan kanssa toteutettavissa olevan noutoajan",
+    "suunnittelee ja aikatauluttaa reitin",
+    "hallitsee ajankäytön ja siirtyy tarkoituksenmukaisinta reittiä asiakkaan luokse Opiskelija suorittaa palveluliikenteen kuljetuksen Opiskelija",
+    "huolehtii ajoneuvon turvalaitteiden ja varusteiden käytöstä",
+    "huomioi ajoneuvon sallitun matkustajamäärän",
+    "ajaa reitin aikataulussa ja mahdollisten poikkeamien mukaisesti",
+    "tuntee liikenneympäristön ja sen keskeisimmät asiakaskohteet",
+    "sijoittaa ajoneuvon turvallisesti ja toimii sovituissa nouto- ja jättöpaikoissa asiakkaat, turvallisuus ja muu liikenne huomioiden",
+    "noudattaa liikennesääntöjä ja olosuhteiden edellyttämää huolellisuutta ja varovaisuutta",
+    "ajaa turvallisesti, taloudellisesti ja ennakoivasti erilaisissa liikennetilanteissa",
+    "hyödyntää ajoneuvon varusteita, toimintoja ja ominaisuuksia ajotavassaan",
+    "huomioi työskentelyssään asiakkaiden erityispiirteet",
+    "kuljettaa asiakkaiden apuvälineitä turvallisesti",
+    "käyttää ajoneuvossaan olevia kuljettajaa avustavia järjestelmiä turvallisesti ja tunnistaa niihin liittyvät riskit ja erityispiirteet. Opiskelija toimii asiakaspalvelutilanteissa suomen, ruotsin tai saamen kielellä Opiskelija",
+    "kehittää ammattinsa arvostusta ja edistää myönteistä yrityskuvaa omalla toiminnallaan",
+    "käyttäytyy kohteliaasti sekä kohtelee kaikkia asiakkaita tasapuolisesti ja ennakkoluulottomasti",
+    "huomioi erilaisten asiakkaiden tarpeet ja huolehtii turvallisuudesta avustaen tarvittaessa",
+    "kommunikoi asiakkaiden kanssa ja tiedottaa asiakkaita tarvittaessa heidän saavutettavissa olevilla keinoillaan",
+    "huolehtii matkustamon lämpötilasta ja siisteydestä työtehtävän aikana",
+    "toimii ohjeen mukaan ja opastaa asiakkaita poikkeustilanteissa 57",
+    "opastaa asiakkaita reklamaatiotilanteessa ja käsittelee ristiriitatilanteita",
+    "huomioi työskentelyssä vammaisten ja liikuntarajoitteisten matkustajien oikeudet",
+    "toimii yhteistyössä eri sidosryhmien kanssa Opiskelija toimii tauon aikana Opiskelija",
+    "selvittää vuorossa olevat tauot ja mahdolliset vaihtojen käytänteet",
+    "pysäköi tarvittaessa ajoneuvon ohjeen mukaiseen ja turvalliseen paikkaan",
+    "ymmärtää tauon merkityksen työssä jaksamiseen",
+    "saapuu tauolta oikeaan aikaan ja paikkaan Opiskelija päättää työvuoron Opiskelija",
+    "jättää ajoneuvon ohjeiden mukaiseen ja turvalliseen paikkaan",
+    "varmistaa ajoneuvon paikallaan pysymisen ja lukitsemisen",
+    "huolehtii ajoneuvon kunnosta ja siisteydestä ja tekee tarvittavat ajon lopetustoimet sekä mahdolliset vikailmoitukset",
+    "tekee tarvittavat kirjaukset työvuorosta",
+    "ohjeistaa työvuoron päättyessä seuraavan kuljettajan tai työnjohdon",
+    "tarkastaa mahdolliset löytötavarat ja toimittaa ne oikeaan paikkaan tuntien niitä koskevat säädökset 58"
+  ],
+  "Kaukoliikenteen kuljettajana työskentely": [
+    "suorittaa D -luokan ajo-oikeuden",
+    "tarkastaa ajo-oikeuteen liittyvät luvat ja pätevyydet sekä ajoneuvon asiakirjat",
+    "varmistaa linja-auton liikennekelpoisuuden ja varustaa sen työtehtävää varten",
+    "paikantaa mahdolliset viat ja ilmoittaa niistä ohjeiden mukaisesti",
+    "käyttää linjakilpiä kuljetustehtävän mukaisesti",
+    "noudattaa työaikaa sekä ajo- ja lepoaikoja koskevia säädöksiä",
+    "käyttää ajopiirturia ja työaikaa valvovaa tai työaikaa tallentavaa järjestelmää",
+    "osaa käyttää työpaikan digitaalisia laitteita ja viestintäkanavia",
+    "hallitsee ajankäytön ja siirtyy tarkoituksenmukaisinta reittiä linjan aloitukseen. Opiskelija toimii työssään turvallisesti ja vastuullisesti Opiskelija",
+    "pukeutuu työtehtävän ja työturvallisuusvaatimusten edellyttämällä tavalla",
+    "tunnistaa työn riskitekijät ja toimii työpaikan ohjeiden sekä työturvallisuusvaatimusten mukaisesti",
+    "tunnistaa omaan tilaansa liittyvät riskit sekä niiden vaikutukset liikenne- ja työturvallisuuteen",
+    "työskentelee turvallisesti ja ergonomisesti Opiskelija ajaa linja-autoa kaukoliikenteessä Opiskelija",
+    "opastaa asiakasta linjavuoron vaihdossa sekä keskeisimpiin asiakaskohteisiin",
+    "hallitsee alueella käytettävän lippujärjestelmän ja lipunmyynti-/käsittelylaitteen",
+    "käyttää vuorolle kuuluvia pysäkkejä",
+    "ajaa määritellyn reitin aikataulun mukaisesti",
+    "ajaa pysäkille huomioiden turvallisuuden, asiakkaat ja muun liikenteen",
+    "huomioi linja-auton mitat, massat ja sallitun matkustajamäärän",
+    "huolehtii ajoneuvon turvalaitteiden säädösten mukaisesta käytöstä",
+    "hyödyntää ajoneuvon varusteita, toimintoja ja ominaisuuksia ajotavassaan",
+    "käyttää ajoneuvossaan olevia kuljettajaa avustavia järjestelmiä turvallisesti ja tunnistaa niihin mahdollisesti liittyvät riskit ja erityispiirteet",
+    "ajaa turvallisesti, taloudellisesti ja ennakoivasti erilaisissa liikennetilanteissa",
+    "noudattaa liikennesääntöjä sekä olosuhteiden edellyttämää huolellisuutta ja varovaisuutta.",
+    "huomioi vauriotilanteessa oleelliset, kirjattavat asiat ja osaa tehdä vaurioilmoituksen Opiskelija toimii asiakaspalvelutilanteissa suomen, ruotsin tai saamen kielellä Opiskelija",
+    "kehittää ammattinsa arvostusta ja edistää myönteistä yrityskuvaa omalla toiminnallaan",
+    "käyttäytyy kohteliaasti ja kohtelee kaikkia asiakkaita tasapuolisesti ja ennakkoluulottomasti",
+    "huomioi erilaiset asiakkaat työskentelyssään",
+    "avustaa asiakasta matkatavaroiden kanssa",
+    "tiedottaa asiakasta kuulutuksin",
+    "huolehtii järjestyksen ylläpitämisestä",
+    "huolehtii matkustamon lämpötilasta ja siisteydestä työtehtävän aikana Opiskelija toimii tauon aikana Opiskelija",
+    "selvittää vuorossa olevat tauot ja mahdolliset vuoron vaihtojen käytänteet",
+    "huolehtii siitä, että tauko täyttää lainsäädännön vaatimukset",
+    "pysäköi linja-auton ohjeen mukaiseen ja turvalliseen paikkaan",
+    "ymmärtää tauon merkityksen työssä jaksamiseen",
+    "saapuu tauolta vuoroon oikeaan aikaan ja paikkaan 60 Opiskelija päättää työvuoron Opiskelija",
+    "jättää linja-auton ohjeiden mukaiseen ja turvalliseen paikkaan",
+    "varmistaa linja-auton paikallaan pysymisen ja lukitsemisen",
+    "huolehtii ajoneuvon kunnosta ja siisteydestä ja tekee tarvittavat ajon lopetustoimet sekä mahdolliset vikailmoitukset",
+    "tekee tarvittavat vuoron lopetustoimet lippujärjestelmään liittyen",
+    "tekee tarvittavat kirjaukset työvuorosta",
+    "osaa tehdä tilityksen yrityksen ohjeiden mukaisesti",
+    "ohjeistaa työvuoron päättyessä seuraavan kuljettajan tai työnjohdon",
+    "tarkastaa mahdolliset löytötavarat ja toimittaa ne oikeaan paikkaan tuntien niitä koskevat säädökset"
+  ],
+  "Tilausliikenteen kuljettajana työskentely": [
+    "suorittaa D-luokan ajo-oikeuden",
+    "tarkastaa ajo-oikeuteen liittyvät luvat ja pätevyydet sekä ajoneuvon asiakirjat",
+    "varmistaa ajoneuvon liikennekelpoisuuden ja varustaa sen työtehtävää varten",
+    "paikantaa mahdolliset viat ja ilmoittaa niistä ohjeiden mukaisesti",
+    "noudattaa työaikaa sekä ajo- ja lepoaikoja koskevia säädöksiä",
+    "tarkistaa linja-auton siisteyden",
+    "käyttää ajopiirturia ja työaikaa valvovaa tai työaikaa tallentavaa järjestelmää",
+    "osaa käyttää työpaikan digitaalisia laitteita ja viestintäkanavia",
+    "hallitsee ajankäytön ja siirtyy tarkoituksenmukaisinta reittiä asiakkaan luokse Opiskelija toimii työssään turvallisesti ja vastuullisesti Opiskelija",
+    "pukeutuu työtehtävän ja työturvallisuusvaatimusten edellyttämällä tavalla",
+    "tunnistaa työn riskitekijät ja toimii työpaikan ohjeiden sekä työturvallisuusvaatimusten mukaisesti",
+    "tunnistaa omaan tilaansa liittyvät riskit sekä niiden vaikutukset liikenne- ja työturvallisuuteen",
+    "työskentelee turvallisesti ja ergonomisesti Opiskelija suunnittelee tilausliikenteen kuljetuksen Opiskelija",
+    "varmistaa tilaussopimuksen sisällön",
+    "selvittää nouto- ja jättöpaikat sekä käytettävän reitin",
+    "varmistaa aikataulun riittävyyden suunniteltuun reittiin",
+    "sopii tarvittaessa asiakkaan kanssa toteutettavissa olevan noutoajan",
+    "huomioi työskentelyssä vammaisten ja liikuntarajoitteisten matkustajien oikeudet Opiskelija suorittaa tilausliikenteen kuljetuksen Opiskelija",
+    "toteuttaa ajon suunnitelmansa mukaan reitin, noudattaa aikataulua ja huomioi asiakkaiden toiveet",
+    "huolehtii ajoneuvon turvalaitteiden ja varusteiden käytöstä",
+    "huomioi ajoneuvon mitat, massat ja sallitun matkustajamäärän",
+    "suunnistaa matkaohjelman mukaisiin kohteisiin",
+    "toimii turvallisesti nouto- ja jättöpaikoissa",
+    "noudattaa liikennesääntöjä",
+    "ajaa turvallisesti, taloudellisesti ja ennakoivasti erilaisissa liikennetilanteissa",
+    "hyödyntää ajoneuvon varusteita, toimintoja ja ominaisuuksia ajotavassaan",
+    "huolehtii linja-auton siisteydestä tilausajon aikana 62",
+    "käyttää ajoneuvossaan olevia kuljettajaa avustavia järjestelmiä turvallisesti ja tunnistaa niihin mahdollisesti liittyvät riskit ja erityispiirteet",
+    "muuttaa ja aikatauluttaa reittiä asiakkaan toiveiden tai olosuhteiden vuoksi huomioiden yrityksen ohjeistuksen Opiskelija toimii asiakaspalvelutilanteissa suomen, ruotsin tai saamen kielellä Opiskelija",
+    "kehittää ammattinsa arvostusta ja edistää myönteistä yrityskuvaa omalla toiminnallaan",
+    "käyttäytyy kohteliaasti ja ottaa asiakkaat vastaan",
+    "kohtelee kaikkia asiakkaita tasapuolisesti ja ennakkoluulottomasti",
+    "huomioi asiakkaiden tarpeet ja huolehtii turvallisuudesta",
+    "joustaa asiakkaiden tarpeiden mukaisesti huomioiden yrityksen ohjeistuksen",
+    "avustaa mahdollisten matkatavaroiden kanssa",
+    "toimii yhteistyössä matkanjohtajan kanssa",
+    "huolehtii matkustamon lämpötilasta ja siisteydestä työtehtävän aikana",
+    "tiedottaa asiakasta kuulutuksin",
+    "huolehtii järjestyksen ylläpitämisestä",
+    "tuntee matkustajia koskevat säädökset ja opastaa asiakasta reklamaatiotilanteessa käsitellen ristiriitatilanteita",
+    "toimii ohjeen mukaan ja opastaa asiakkaita poikkeustilanteissa",
+    "toimii yrityksen edun mukaisesti ja markkinoi edustamansa yrityksen palveluita Opiskelija toimii tauon aikana Opiskelija",
+    "huolehtii siitä, että tauko täyttää lainsäädännön vaatimukset",
+    "kertoo asiakkaille tauon merkityksen",
+    "pysäköi ajoneuvon ohjeen mukaiseen ja turvalliseen paikkaan",
+    "ymmärtää tauon merkityksen työssä jaksamiseen",
+    "saapuu tauolta oikeaan aikaan ja paikkaan Opiskelija päättää työvuoron Opiskelija",
+    "jättää ajoneuvon ohjeiden mukaiseen ja turvalliseen paikkaan",
+    "varmistaa ajoneuvon paikallaan pysymisen ja lukitsemisen",
+    "huolehtii ajoneuvon kunnosta ja siisteydestä ja tekee tarvittavat ajon lopetustoimet sekä mahdolliset vikailmoitukset",
+    "tekee tarvittavat kirjaukset työvuorosta",
+    "ohjeistaa työvuoron päättyessä seuraavan kuljettajan tai työnjohdon",
+    "tarkastaa mahdolliset löytötavarat ja toimittaa ne oikeaan paikkaan tuntien niitä koskevat säädökset 63"
+  ],
+  "Erityisryhmien kanssa toimiminen": [
+    "tunnistaa erilaiset erityisasiakkaat ja heidän tarpeensa",
+    "toimii huomaavaisesti erilaisten erityisryhmiin kuuluvien asiakkaiden kanssa",
+    "kohtelee kaikkia asiakkaita yhdenvertaisesti ja ennakkoluulottomasti",
+    "tuntee vammaisten ja liikuntarajoitteisten matkustajien oikeudet Opiskelija toimii asiakaspalvelutilanteissa suomen, ruotsin tai saamen kielellä Opiskelija",
+    "pukeutuu työtehtävän ja työturvallisuusvaatimusten edellyttämällä tavalla",
+    "käyttäytyy kohteliaasti",
+    "toimii erilaisten asiakkaiden tarpeiden mukaisesti ja huolehtii turvallisuudesta",
+    "toimii mahdollisen asiakkaan henkilökohtaisen avustajan kanssa yhteistyössä",
+    "avustaa liikuntaesteisiä asiakkaita",
+    "kommunikoi asiakkaiden kanssa ja tiedottaa asiakkaita tarvittaessa heidän saavutettavissa olevilla keinoillaan",
+    "tuntee vastuunsa erityisryhmien kanssa toimimisessa",
+    "tiedottaa asiakkaalle tarjolla olevista avustavista järjestelmistä Opiskelija käsittelee asiakkaan ja ajoneuvon varusteita Opiskelija",
+    "valmistelee asiakkaan apuvälineen kuljetukseen",
+    "käsittelee asiakkaan apuvälinettä turvallisesti",
+    "tunnistaa työn riskitekijät, toimii ohjeiden mukaisesti sekä työskentelee turvallisesti ja ergonomisesti",
+    "tunnistaa erilaiset avustavat koirat ja tietää toimintatavat",
+    "käyttää auton apuvälineitä ja varusteita",
+    "vaikuttaa omalta osaltaan ajoneuvon esteettömään saavutettavuuteen",
+    "työskentelee turvallisesti ja ergonomisesti 65"
+  ],
+  "Linja-autorahtina kuljetettavan tavaran käsittely": [
+    "varmistaa vuorolle kuuluvat lähetykset",
+    "hallitsee ajoneuvon kuormatilan kuljettamista koskevat rajoitukset",
+    "suunnittelee henkilöliikenteen tavarankuljetuksen",
+    "varmistaa tavaran kuljettamiseen tarvittavat varusteet ja välineet",
+    "osaa kertoa yrityksen käytänteet kuljetusvahingoissa ja tavarankuljetukseen liittyvät korvausvastuut",
+    "hallitsee henkilöliikenteen tavarankuljetuksissa vaarallisten aineiden kuljetusta koskevat säädökset",
+    "huolehtii kuormatilan siisteydestä ja järjestyksestä. Opiskelija toimii työssään turvallisesti ja vastuullisesti Opiskelija",
+    "pukeutuu työtehtävän ja työturvallisuusvaatimusten edellyttämällä tavalla",
+    "tunnistaa työn riskitekijät ja toimii työpaikan ohjeiden sekä työturvallisuusvaatimusten mukaisesti",
+    "tunnistaa omaan tilaansa liittyvät riskit sekä niiden vaikutukset työturvallisuuteen",
+    "työskentelee turvallisesti ja ergonomisesti Opiskelija purkaa ja kuormaa ajoneuvon Opiskelija",
+    "käsittelee ohjeiden ja käsittelymerkintöjen mukaisesti pakkauksia ja erityiskäsittelyä vaativia paketteja",
+    "tekee ohjeiden mukaiset jatkotoimet vialliselle tai rikkinäiselle paketille",
+    "käyttää kuormankäsittelyvälineitä ja ilmoittaa havaitsemistaan puutteista",
+    "hyödyntää kuormatilan käytettävissä olevan tilan ja kantavuuden",
+    "ennakoi matkustajien matkatavaroiden tilantarpeet",
+    "lastaa ajoneuvon huomioiden kuorman varmistamisen ja purkujärjestyksen",
+    "varmistaa matkatavaraluukkujen sulkeutumisen ja lukitsemisen",
+    "tukee kuorman ja käyttää oikeita kuormansidontavälineitä",
+    "käyttää kuljetuksissa käytettävää kirjaamisjärjestelmää",
+    "huolehtii osaltaan pakettien jatkoyhteyksistä",
+    "jättää purkaessaan paketit niille tarkoitettuihin paikkoihin. Opiskelija toimii asiakaspalvelutilanteessa suomen, ruotsin tai saamen kielellä Opiskelija",
+    "toimii vuorovaikutustilanteissa terminaalin henkilökunnan ja muiden kuljettajien kanssa",
+    "luo myönteistä yrityskuvaa omalla toiminnallaan",
+    "neuvoa asiakasta tavarankuljettamisen hinnoittelusta ja palveluista",
+    "osaa toimia reklamaatiotilanteissa",
+    "käyttää digitaalisia järjestelmiä ja ymmärtää sähköisten palvelujen merkityksen. 67"
+  ],
+  "Koulukuljetuksen kuljettajana työskentely": [
+    "suorittaa D1 -luokan ajo-oikeuden",
+    "tarkistaa ajo-oikeuteen liittyvät luvat ja pätevyydet sekä ajoneuvon asiakirjat",
+    "varmistaa ajoneuvon liikennekelpoisuuden ja varustaa sen työtehtävää varten",
+    "paikantaa mahdolliset viat ja ilmoittaa niistä ohjeiden mukaisesti",
+    "noudattaa työaikaa sekä ajo- ja lepoaikoja koskevia säädöksiä",
+    "käyttää ajopiirturia ja työaikaa valvovaa tai työaikaa tallentavaa järjestelmää",
+    "suunnittelee reitin ja aikatauluttaa sen ajovuorolistan mukaisesti",
+    "osaa käyttää työpaikan digitaalisia laitteita ja viestintäkanavia",
+    "hallitsee ajankäytön ja siirtyy tarkoituksenmukaisinta reittiä vuoron aloitukseen. Opiskelija toimii työssään turvallisesti ja vastuullisesti Opiskelija",
+    "pukeutuu työtehtävän ja työturvallisuusvaatimusten edellyttämällä tavalla",
+    "tunnistaa työn riskitekijät ja toimii työpaikan ohjeiden sekä työturvallisuusvaatimusten mukaisesti",
+    "tunnistaa omaan tilaansa liittyvät riskit sekä niiden vaikutukset liikenne- ja työturvallisuuteen",
+    "työskentelee turvallisesti ja ergonomisesti Opiskelija suorittaa koulukuljetuksen Opiskelija",
+    "huolehtii ajoneuvon turvalaitteiden ja varusteiden käytöstä",
+    "huomioi ajoneuvon sallitun matkustajamäärän",
+    "suunnistaa nouto- ja jättöpaikkoihin",
+    "ajaa reitin aikataulussa ja mahdollisten poikkeamien mukaisesti",
+    "noudattaa liikennesääntöjä ja olosuhteiden edellyttämää huolellisuutta ja varovaisuutta",
+    "ajaa turvallisesti, taloudellisesti ja ennakoivasti erilaisissa liikennetilanteissa",
+    "hyödyntää ajoneuvon varusteita, toimintoja ja ominaisuuksia ajotavassaan",
+    "käyttää ajoneuvossaan olevia kuljettajaa avustavia järjestelmiä turvallisesti ja tunnistaa niihin mahdollisesti liittyvät riskit ja erityispiirteet Opiskelija toimii asiakaspalvelutilanteissa suomen, ruotsin tai saamen kielellä Opiskelija",
+    "kehittää ammattinsa arvostusta ja edistää myönteistä yrityskuvaa omalla toiminnallaan",
+    "käyttäytyy kohteliaasti ja kohtelee asiakkaita yhdenvertaisesti ja ennakkoluulottomasti",
+    "työskentelee sovittujen toimintatapojen mukaisesti ja opastaa oppilaita poikkeustilanteissa",
+    "tunnistaa oppilaan pysäkiltä",
+    "huomioi erilaisten oppilaiden tarpeet ja huolehtii turvallisuudesta",
+    "luo kasvattajana turvallisen ilmapiirin puuttuen häiriökäyttäytymisiin",
+    "huolehtii matkustamon lämpötilasta ja siisteydestä työtehtävän aikana",
+    "opastaa sidosryhmiä reklamaatiotilanteessa ja käsittelee ristiriitatilanteita",
+    "toimii yhteistyössä eri sidosryhmien kanssa Opiskelija toimii tauon aikana Opiskelija",
+    "selvittää vuorossa olevat tauot ja mahdolliset vaihtojen käytänteet",
+    "huolehtii siitä, että tauko täyttää lainsäädännön vaatimukset",
+    "pysäköi ajoneuvon ohjeen mukaiseen ja turvalliseen paikkaan",
+    "ymmärtää tauon merkityksen työssä jaksamiseen",
+    "saapuu tauolta oikeaan aikaan ja paikkaan Opiskelija päättää työvuoron 69 Opiskelija",
+    "jättää ajoneuvon ohjeiden mukaiseen ja turvalliseen paikkaan",
+    "varmistaa ajoneuvon paikallaan pysymisen ja lukitsemisen",
+    "huolehtii ajoneuvon kunnosta ja siisteydestä ja tekee tarvittavat ajon lopetustoimet sekä mahdolliset vikailmoitukset",
+    "tekee tarvittavat kirjaukset työvuorosta",
+    "ohjeistaa työvuoron päättyessä seuraavan kuljettajan tai työnjohdon",
+    "tarkastaa mahdolliset löytötavarat ja toimittaa ne oikeaan paikkaan tuntien niitä koskevat säädökset"
+  ],
+  "Taksiliikenteen kuljettajana työskentely": [
+    "suorittaa B -luokan ajo-oikeuden",
+    "suorittaa lainsäädännön vaatimat luvat taksin kuljettamiseen",
+    "tarkistaa ajo-oikeuteen liittyvät luvat ja pätevyydet sekä ajoneuvon asiakirjat",
+    "varmistaa ajoneuvon siisteyden, ammattiliikennekelpoisuuden ja varustaa sen työtehtävää varten",
+    "paikantaa mahdolliset viat ja ilmoittaa niistä ohjeiden mukaisesti",
+    "osaa käyttää työpaikan digitaalisia laitteita ja viestintäkanavia Opiskelija toimii työssään turvallisesti ja vastuullisesti Opiskelija",
+    "pukeutuu työtehtävän ja työturvallisuusvaatimusten edellyttämällä tavalla",
+    "tunnistaa työn riskitekijät ja toimii työpaikan ohjeiden sekä työturvallisuusvaatimusten mukaisesti",
+    "tunnistaa omaan tilaansa liittyvät riskit sekä niiden vaikutukset liikenne- ja työturvallisuuteen",
+    "työskentelee turvallisesti ja ergonomisesti Opiskelija suorittaa kuljetuksen taksilla Opiskelija",
+    "ottaa ajon vastaan käytössä olevaa ajon välitys- tai tilausjärjestelmää käyttäen",
+    "suunnittelee ja aikatauluttaa reitin",
+    "suunnistaa tarkoituksenmukaisinta reittiä kohteeseen ja valitsee reitin optimoiden ajankäytön",
+    "huomioi mahdolliset poikkeamat reitissä",
+    "on ajoissa asiakkaan noutopaikalla",
+    "tuntee liikenneympäristön ja sen keskeisimmät asiakaskohteet",
+    "huolehtii ajoneuvon turvalaitteiden ja varusteiden käytöstä",
+    "huomioi ajoneuvon sallitun matkustajamäärän",
+    "noudattaa työaikalainsäädäntöä",
+    "toimii työtehtävässään ergonomisesti, turvallisesti ja ympäristöä säästäen",
+    "sijoittaa ajoneuvon turvallisesti ja toimii sovituissa nouto- ja jättöpaikoissa asiakkaat, turvallisuus ja muu liikenne huomioiden",
+    "noudattaa liikennesääntöjä ja olosuhteiden edellyttämää huolellisuutta ja varovaisuutta",
+    "ajaa turvallisesti, taloudellisesti ja ennakoivasti erilaisissa liikennetilanteissa",
+    "kuljettaa asiakkaiden apuvälineitä turvallisesti",
+    "hyödyntää ajoneuvon varusteita, toimintoja ja ominaisuuksia ajotavassaan",
+    "käyttää ajoneuvossaan olevia kuljettajaa avustavia järjestelmiä turvallisesti ja tunnistaa niihin mahdollisesti liittyvät riskit ja erityispiirteet.",
+    "veloittaa asiakkaalta ilmoitetun hinnanmääräytymisperusteen mukaisen maksun Opiskelija toimii asiakaspalvelutilanteissa suomen, ruotsin tai saamen kielellä Opiskelija",
+    "kehittää ammattinsa arvostusta ja edistää myönteistä yrityskuvaa omalla toiminnallaan 71",
+    "tunnistaa asiakkaan ja käyttäytyy kohteliaasti",
+    "selvittää matkan hinnan määräytymisen perusteet veroineen",
+    "toimii huomaavaisesti erilaisten erityisryhmiin kuuluvien asiakkaiden kanssa",
+    "kohtelee kaikkia asiakkaita yhdenvertaisesti ja ennakkoluulottomasti",
+    "huomioi erilaisten asiakkaiden tarpeet, avustaa ja huolehtii turvallisuudesta",
+    "kommunikoi asiakkaiden kanssa ja tiedottaa asiakkaita tarvittaessa heidän saavutettavissa olevilla keinoillaan",
+    "huolehtii matkustamon lämpötilasta ja siisteydestä työtehtävän aikana",
+    "toimii ohjeen mukaan ja opastaa asiakkaita poikkeustilanteissa",
+    "opastaa asiakkaita reklamaatiotilanteessa ja käsittelee ristiriitatilanteita",
+    "huomioi työskentelyssään vammaisten ja liikuntarajoitteisten matkustajien oikeudet",
+    "toimii yhteistyössä eri sidosryhmien kanssa.",
+    "osaa toimia erilaisten maksuvälineiden kanssa Opiskelija kuljettaa tavaraa taksilla Opiskelija",
+    "varmistaa säädökset kuljettaessaan tavaraa taksiliikenteessä",
+    "osaa käsitellä taksissa kuljetettavia sallittuja tavaroita",
+    "informoi asiakasta tavarankuljetuksesta. Opiskelija toimii tauon aikana Opiskelija",
+    "selvittää vuorossa olevat tauot ja mahdolliset vaihtojen käytänteet",
+    "pysäköi ajoneuvon ohjeen mukaiseen ja turvalliseen paikkaan",
+    "ymmärtää tauon merkityksen työssä jaksamiseen",
+    "saapuu tauolta oikeaan aikaan ja paikkaan. Opiskelija päättää työvuoron Opiskelija",
+    "jättää ajoneuvon ohjeiden mukaiseen ja turvalliseen paikkaan",
+    "varmistaa ajoneuvon paikallaan pysymisen ja lukitsemisen",
+    "huolehtii ajoneuvon kunnosta ja siisteydestä ja tekee tarvittavat ajon lopetustoimet sekä mahdolliset vikailmoitukset",
+    "tekee tarvittavat kirjaukset työvuorosta",
+    "tekee tilityksen yrityksen ohjeiden mukaisesti",
+    "ohjeistaa työvuoron päättyessä seuraavan kuljettajan tai työnjohdon",
+    "tarkastaa mahdolliset löytötavarat ja toimittaa ne oikeaan paikkaan. 72"
+  ],
+  "Yhdistelmäajoneuvonkuljettajana työskentely": [
+    "suorittaa B, C ja CE luokan ajo-oikeuden",
+    "suorittaa vaarallisten aineiden (ADR) kappaletavarakuljetuksiin oikeuttavan perusajoluvan",
+    "tarkistaa ajo-oikeuteen liittyvät luvat ja pätevyydet sekä ajoneuvon asiakirjat",
+    "käyttää henkilökohtaista digitaalisen ajopiirturin kuljettajakorttia",
+    "ottaa toiminnassaan huomioon yhteisen työpaikan eri toimijoiden roolit ja vastuut",
+    "osaa tunnistaa työpaikan vaaroja ja haitallisia kuormitustekijöitä",
+    "toimii työpaikan ohjeiden ja säännösten mukaisesti",
+    "arvioi ajo- ja työkuntonsa ja tunnistaa omaan tilaansa liittyvät riskit",
+    "tekee työnsä vastuullisesti",
+    "pukeutuu työtehtävän ja työturvallisuusvaatimusten edellyttämällä tavalla",
+    "kehittää omaa osaamistaan ja työtaitojaan",
+    "varmistaa ajoneuvon tieliikennekelpoisuuden",
+    "suorittaa kuljettajalle kuuluvat päivittäiset huolto- ja korjaustoimet",
+    "varmistaa ajoneuvon tarvitseman käyttövoiman riittävyyden työtehtävän aikana",
+    "valmistaa ajoneuvon ja kuormatilan työtehtävää varten",
+    "ylläpitää ajoneuvon ja työympäristön siisteyttä. Opiskelija kuormaa ajoneuvon oikein Opiskelija",
+    "selvittää ajoneuvon kantavuuden ja kuormituskyvyn",
+    "kuormaa ajoneuvon kuormaamista koskevien säädösten mukaan",
+    "varmistaa kuorman paikallaan pysymisen säädösten edellyttämällä tavalla Opiskelija kuljettaa ajoneuvoa piha-alueilla ja terminaaleissa Opiskelija",
+    "noudattaa piha-aluetta koskevia liikennesääntöjä ja huomioi muun liikenteen",
+    "varmistaa kuormauksen ja kuljetuksen alkaessa yrityskohtaisen ohjeistuksen",
+    "noudattaa tyhjäkäyntiä koskevia säädöksiä",
+    "pysäköi ajoneuvon turvallisesti tarkoituksen mukaiseen paikkaan",
+    "pysäköitäessä varmistaa ajoneuvon paikallaan pysymisen ja lukitsee ajoneuvon. Opiskelija kuljettaa ajoneuvoa liikenteessä Opiskelija",
+    "käyttää karttaohjelmia reitin suunnitteluun",
+    "käyttää ajopiirturia ja työaikaa valvovaa tai työaikaa tallentavaa järjestelmää",
+    "noudattaa liikennesääntöjä sekä olosuhteiden edellyttämää huolellisuutta ja varovaisuutta",
+    "ajaa turvallisesti, taloudellisesti ja ennakoivasti erilaisissa liikennetilanteissa ja olosuhteissa",
+    "käyttää ajoneuvon turvalaitteita säädösten mukaisesti",
+    "käyttää ajoneuvossaan olevia varusteita ja kuljettajaa avustavia järjestelmiä turvallisesti. Opiskelija toimii asiakaspalvelutilanteissa suomen, ruotsin tai saamen kielellä Opiskelija",
+    "toimii asiakkaan kanssa vuorovaikutustilanteessa",
+    "informoi asiakasta työtehtävän edellyttämällä tavalla",
+    "käsittelee asiakasreklamaatio- tai ristiriitatilanteet",
+    "osaa käyttää sosiaalisia vuorovaikutustaitoja erilaisissa toimintaympäristöissä",
+    "käyttää työtehtävän edellyttämää digitaalista järjestelmää. Opiskelija työskentelee ammattinsa ja työpaikkansa edun mukaisesti Opiskelija",
+    "on motivoitunut ja työskentelee vastuullisesti",
+    "kehittää ammattinsa arvostusta ja edistää myönteistä yrityskuvaa omalla toiminnallaan 74",
+    "tunnistaa omasta toiminnastaan aiheutuvat kustannukset",
+    "dokumentoi työaikansa ja työtehtävänsä toteutumisen laskutusta ja palkanmaksua varten. Opiskelija huomioi inhimillisten tekijöiden vaikutukset liikenne- ja työturvallisuuteen Opiskelija",
+    "varmistaa työkykyisyytensä työtehtävään ja tunnistaa omaan tilaansa sekä ajoterveyteen liittyvät riskit",
+    "arvioi omien voimavarojensa riittävyyttä paineensietokykyä vaativassa työtehtävässä toimimiseen",
+    "arvioi työskentelyyn liittyviä työturvallisuusriskejä ja vaaratilanteita Opiskelija estää toiminnallaan kuljetusrikollisuutta Opiskelija",
+    "valvoo ajoneuvon ja lähetysten turvallisuutta taukojen ja pysähdysten aikana",
+    "varmistaa ajoneuvon, kuormakorien- ja perälaudan lukinnan ja asennon. Opiskelija toimii ongelmatilanteissa Opiskelija",
+    "osaa toimia harhaan ajettaessa rauhallisesti ja suunnitelmallisesti tilanteen korjaamiseksi",
+    "toimii ohjeiden mukaan ajoneuvon rikkoontuessa",
+    "ehkäisee toiminnallaan tapaturmia",
+    "osaa toimia hätätilanteissa sekä onnettomuuden ja sairauskohtauksen sattuessa",
+    "hallitsee ensiavun antamisen perusteet tavallisissa ensiapua vaativissa tilanteissa",
+    "tunnistaa vaaratilanteet ja estää lisävahinkojen syntymisen",
+    "ilmoittaa työtehtävän keskeytymisestä ja muutoksista",
+    "tietää toimintatavat sairastumistilanteissa",
+    "ilmoittaa ajoneuvon ja sen laitteissa olevista vioista ja puutteista. Opiskelija luovuttaa ajoneuvon työtehtävän päätteeksi. Opiskelija",
+    "huolehtii ajoneuvon kunnosta ja siisteydestä",
+    "ohjeistaa työvuoron päättyessä seuraavan kuljettajan tai työnjohdon",
+    "huolehtii käyttövoiman riittävyydestä ajoneuvon seuraavaan työtehtävään",
+    "jättää ajoneuvon turvalliseen paikkaan",
+    "varmistaa ajoneuvon paikallaan pysymisen",
+    "lukitsee ajoneuvon. 75"
+  ],
+  "Kappaletavaran kuljettaminen yhdistelmäajoneuvolla": [
+    "suorittaa CE ajo-oikeuden",
+    "suorittaa vaarallisten aineiden (ADR) kappaletavarakuljetuksiin oikeuttavan perusajoluvan",
+    "tarkistaa ajo-oikeuteen liittyvät luvat ja pätevyydet sekä ajoneuvon asiakirjat",
+    "valmistelee ja ottaa käyttöönsä yhdistelmäajoneuvon kappaletavarakuljetustehtävään",
+    "käyttää ajopiirturia ja työaikaa valvovaa tai työaikaa tallentavaa järjestelmää",
+    "siirtyy tarkoituksenmukaisinta reittiä kohteeseen",
+    "pysäköi yhdistelmäajoneuvon lastauspaikalle turvallisesti",
+    "varmistaa lastaus- ja purkuohjeistuksen",
+    "varmistaa yhdistelmäajoneuvon mitat ja massat",
+    "huomioi yhdistelmäajoneuvon-, varusteiden ja lisälaitteiden huolto- ja korjaustarpeen",
+    "varmistaa ja huolehtii työympäristön, yhdistelmäajoneuvon siisteydestä kuljetustehtävänsä aikana",
+    "suunnittelee kappaletavarakuljetuksen",
+    "valitsee yhdistelmäajonevolle kuljetustehtävään soveltuvan reitin. Opiskelija toimii työssään turvallisesti ja vastuullisesti Opiskelija",
+    "pukeutuu työtehtävän ja työturvallisuusvaatimusten edellyttämällä tavalla",
+    "tunnistaa työn riskitekijät ja toimii työpaikan ohjeiden sekä työturvallisuusvaatimusten mukaisesti",
+    "tunnistaa omaan tilaansa liittyvät riskit sekä niiden vaikutukset liikenne- ja työturvallisuuteen",
+    "työskentelee turvallisesti ja ergonomisesti Opiskelija lastaa ja purkaa kappaletavarakuorman Opiskelija",
+    "tarkistaa kuljetusasiakirjat ja varmistaa mahdollisen lisäohjeistuksen",
+    "käyttää kappaletavarakuljetuksissa kuormaukseen ja purkamiseen tarvittavia lisälaiteita ja välineitä",
+    "varmistaa kuorman ja perävaunun paikallaan pysymisen säädösten edellyttämällä tavalla",
+    "kuormaa kuormatilan kuljetustaloudellisesti parhaan täyttöasteen saavuttamiksi",
+    "käyttää digitaalisia tiedonkeruujärjestelmiä ja osaa selittää niiden merkityksen tavarankuljetuksessa. Opiskelija suorittaa kappaletavarakuljetuksen Opiskelija",
+    "ottaa huomioon yhdistelmäajoneuvon massan ja korkeuden vaikutuksen yhdistelmäajoneuvon käyttäytymiseen",
+    "arvioi olosuhteet alemmalla tieverkolla ajettaessa huomioiden yhdistelmäajoneuvon kokonaismassan",
+    "ajaa turvallisesti, taloudellisesti ja ennakoivasti erilaisissa liikennetilanteissa",
+    "huomioi muun liikenteen ajaen ennakoivasti",
+    "noudattaa liikennesääntöjä",
+    "toimii ohjeiden mukaisesti aikataulun- ja ajoreitin osalta",
+    "tiedottaa tai varmistaa asiakkaan tiedonsaannin myös poikkeustilanteesta",
+    "pysäköi yhdistelmäajoneuvon turvalliseen paikkaan",
+    "osaa selvittää milloin, miksi ja missä lepotauko pidetään",
+    "hallitsee ajankäytön työskentelyssään. Opiskelija tekee yhteistyötä kappaletavarakuljetukseen liittyvien toimijoiden kanssa Opiskelija",
+    "osaa toimia reklamaatiotilanteissa 77",
+    "osaa kertoa yrityksen käytänteet kuljetusvahingoissa ja tavarankuljetukseen liittyvät korvausvastuut",
+    "toimii vuorovaikutuksessa asiakkaiden ja muiden kuljettajien sekä työntekijöiden kanssa",
+    "luo myönteistä yrityskuvaa omalla toiminnallaan. Opiskelija lopettaa kappaletavarakuljetustehtävän Opiskelija",
+    "tekee tarvittavat ajon lopetustoimet ajoneuvoyhdistelmälle",
+    "varmistaa ajoneuvoyhdistelmän paikallaan pysymisen ja lukitsemisen",
+    "tekee tarvittavat kirjaukset työajasta työvuoron päättyessä",
+    "osaa tehdä vikailmoituksen."
+  ],
+  "Maatalouden tuotteiden kuljettaminen yhdistelmäajoneuvolla": [
+    "suorittaa CE -luokan ajo-oikeuden",
+    "tarkastaa ajo-oikeuteen liittyvät luvat ja pätevyydet sekä ajoneuvon asiakirjat",
+    "valmistelee ja ottaa käyttöönsä yhdistelmänajoneuvon maatalouselinkeinoon liittyvien tuotteiden kuljetustehtävään",
+    "varmistaa maatalouselinkeinoon liittyvien tuotteiden kuljetukseen tarvittavien varusteiden kunnon",
+    "huomioi yhdistelmäajoneuvon, varusteiden ja lisälaitteiden huolto- ja korjaus tarpeen",
+    "varmistaa lastaus- ja purkuohjeistuksen sekä kuljetusasiakirjan sisällön",
+    "käyttää ajopiirturia ja työaikaa valvovaa tai työaikaa tallentavaa järjestelmää",
+    "siirtyy tarkoituksenmukaisinta reittiä kohteeseen",
+    "pysäköi yhdistelmäajoneuvon lastauspaikalle turvallisesti",
+    "selvittää maatalouselinkeinoon liittyvien tuotteiden määrän toimituspaikoittain",
+    "varmistaa yhdistelmäajoneuvon mitat ja massat",
+    "varmistaa ja huolehtii työympäristön ja yhdistelmäajoneuvon siisteydestä kuljetustehtävänsä aikana",
+    "suunnittelee maatalouselinkeinoon liittyvien tuotteiden kuljetuksen ja aikataulun",
+    "valitsee yhdistelmäajoneuvolle kuljetusohjeiden mukaan sopivimmat reitit Opiskelija toimii työssään turvallisesti ja vastuullisesti Opiskelija",
+    "pukeutuu työtehtävän ja työturvallisuusvaatimusten edellyttämällä tavalla",
+    "tunnistaa työn riskitekijät ja toimii työpaikan ohjeiden sekä työturvallisuusvaatimusten mukaisesti",
+    "tunnistaa omaan tilaansa liittyvät riskit sekä niiden vaikutukset liikenne- ja työturvallisuuteen",
+    "varmistaa kuorman paikallaan pysymisen säädösten edellyttämällä tavalla",
+    "työskentelee turvallisesti ja ergonomisesti Opiskelija lastaa ja purkaa maatalouselinkeinoon liittyviä tuotteita Opiskelija",
+    "varmistaa maaston kantavuuden kuorman lastauksen aikana",
+    "lastaa yhdistelmäajoneuvon maatalouselinkeinoon liittyvillä tuotteilla",
+    "vaihtaa maatalouselinkeinoon liittyvien tuotteiden kuljetukseen käytettävän yhdistelmäajoneuvon vaihto- tai jalkalavat",
+    "peittää kuormatilan varmistaa kuormauksen lainmukaisuuden",
+    "hallitsee lastauksessa ja purkamisessa käytettävän ajan käytön. Opiskelija suorittaa maatalouselinkeinoon liittyvien tuotteiden kuljetuksen Opiskelija 79",
+    "ottaa huomioon yhdistelmäajoneuvon massan ja korkeuden vaikutuksen",
+    "arvioi maaston kantavuuden ja olosuhteet alemmalla tieverkolla ajettaessa",
+    "ajaa turvallisesti, taloudellisesti ja ennakoivasti erilaisissa liikennetilanteissa",
+    "havainnoi tiestön kuntoa raportoiden siitä",
+    "noudattaa liikennesääntöjä",
+    "huomioi muun liikenteen ajaen ennakoivasti",
+    "tunnistaa muuttuvat olosuhteet ja varautuu niihin",
+    "arvioi ja asentaa ketjutustarpeen ilmetessä ketjut oikein akseleille",
+    "tiedottaa tai varmistaa asiakkaan tiedonsaannin poikkeustilanteesta",
+    "toimii ohjeiden mukaisesti aikataulun ja ajoreitin osalta",
+    "osaa selvittää milloin, miksi ja missä lepotauko pidetään",
+    "pysäköi tarvittaessa yhdistelmäajoneuvon turvalliseen paikkaan",
+    "hallitsee ajankäytön maatalouselinkeinoon liittyvien tuotteiden kuljetuksessa. Opiskelija tekee yhteistyötä maatalouselinkeinoon liittyvien tuotteiden kuljetukseen osallistuvien toimijoiden kanssa Opiskelija",
+    "osaa toimia reklamaatiotilanteissa",
+    "osaa kertoa yrityksen käytänteet kuljetusvahingoissa ja tavarankuljetukseen liittyvät korvausvastuut",
+    "toimii vuorovaikutuksessa asiakkaiden ja muiden kuljettajien sekä työntekijöiden kanssa",
+    "luo myönteistä yrityskuvaa omalla toiminnallaan. Opiskelija lopettaa maatalouselinkeinoon liittyvien tuotteiden kuljetustehtävän Opiskelija",
+    "tekee ajon lopetustoimet yhdistelmäajoneuvolle",
+    "varmistaa yhdistelmäajoneuvon paikallaan pysymisen ja lukitsemisen",
+    "tekee kirjaukset työajasta työvuoron päättyessä",
+    "osaa tehdä vikailmoituksen. 80"
+  ],
+  "Raaka-aineiden kuljettaminen": [
+    "suorittaa CE -luokan ajo-oikeuden",
+    "valmistelee ja ottaa käyttöönsä ajoneuvon kiertotalouden-, teollisuuden tai energiaraaka- ainekuljetustehtävään",
+    "varmistaa ajoneuvon, varusteiden ja lisälaitteiden huolto- ja korjaus tarpeen",
+    "käyttää ajopiirturia ja työaikaa valvovaa tai työaikaa tallentavaa järjestelmää",
+    "siirtyy tarkoituksenmukaisinta reittiä kohteeseen",
+    "pysäköi ajoneuvon lastauspaikalle turvallisesti",
+    "valmistelee ajoneuvon lastausta ja purkua varten",
+    "suunnittelee keräilykuorman lastausjärjestyksen useasta kohteesta kustannustehokkaasti",
+    "varmistaa ajoneuvon mitat ja massat",
+    "huolehtii työympäristön ja ajoneuvon siisteydestä kuljetustehtävänsä aikana",
+    "suunnittelee kiertotalouden-, teollisuuden tai energiaraaka-ainekuljetuksen ja aikataulun",
+    "valitsee kuljetusohjeiden mukaan sopivimmat reitit. Opiskelija toimii työssään turvallisesti ja vastuullisesti Opiskelija",
+    "pukeutuu työtehtävän ja työturvallisuusvaatimusten edellyttämällä tavalla",
+    "tunnistaa työn riskitekijät ja toimii työpaikan ohjeiden sekä työturvallisuusvaatimusten mukaisesti",
+    "tunnistaa omaan tilaansa liittyvät riskit sekä niiden vaikutukset liikenne- ja työturvallisuuteen",
+    "työskentelee turvallisesti ja ergonomisesti Opiskelija lastaa ja purkaa kiertotalouden-, teollisuuden tai energiaraaka-ainekuljetuksen Opiskelija",
+    "varmistaa maaston kantavuuden kuormanlastauksen aikana",
+    "kuormaa ajoneuvon raaka-aineiden kuormaamiseen soveltuvalla työkoneella",
+    "kuormaa ajoneuvon kantavuuden mukaan",
+    "vaihtaa raaka-ainekuljetukseen käytetyn yhdistelmäajoneuvon vaihto- tai jalkalavat",
+    "peittää kuormatilan ja varmistaa kuormauksen lainmukaisuuden",
+    "hallitsee lastauksessa ja purkamisessa käytettävän ajan käytön. Opiskelija suorittaa kiertotalouden-, teollisuuden tai energiaraaka-ainekuljetuksen Opiskelija",
+    "ottaa huomioon ajoneuvon massan ja korkeuden vaikutuksen ajoneuvon käyttäytymiseen",
+    "tunnistaa muuttuvat olosuhteet ja varautuu niihin",
+    "arvioi olosuhteet alemmalla tieverkolla ajettaessa huomioiden ajoneuvon kokonaismassan",
+    "arvioi ja asentaa ketjutustarpeen ilmetessä ketjut oikein akseleille",
+    "ajaa turvallisesti, taloudellisesti ja ennakoivasti erilaisissa liikennetilanteissa",
+    "huomioi muun liikenteen ajaen ennakoivasti",
+    "noudattaa liikennesääntöjä",
+    "toimii ohjeiden mukaisesti aikataulun ja ajoreitin osalta",
+    "selvittää milloin, miksi ja missä lepotauko pidetään",
+    "pysäköi tarvittaessa ajoneuvon turvalliseen paikkaan",
+    "hallitsee ajankäytön kiertotalouden-, teollisuuden tai energiaraaka-ainekuljetuksessa. Opiskelija tekee yhteistyötä kiertotalouden-, teollisuuden tai energiaraaka- ainekuljetukseen liittyvien toimijoiden kanssa Opiskelija",
+    "osaa toimia reklamaatiotilanteissa",
+    "osaa kertoa yrityksen käytänteet kuljetusvahingoissa",
+    "toimii vuorovaikutuksessa asiakkaiden ja muiden kuljettajien sekä työntekijöiden kanssa",
+    "luo myönteistä yrityskuvaa omalla toiminnallaan. 82 Opiskelija lopettaa kiertotalouden-, teollisuuden tai energiaraaka-ainekuljetustehtävän Opiskelija",
+    "tekee ajon lopetustoimet yhdistelmäajoneuvolle",
+    "varmistaa ajoneuvon paikallaan pysymisen ja lukitsemisen",
+    "tekee kirjaukset työajasta työvuoron päättyessä",
+    "osaa tehdä vikailmoitukset."
+  ],
+  "Tavaran vastaanotto ja säilyttäminen": [
+    "suunnittelee saapuvan lähetyksen turvallisen vastaanoton",
+    "käyttää tavaran vastaanotossa ja säilytyksessä digitaalisia tiedonsiirron välineitä",
+    "tarkistaa saapuvaan lähetyksen sisältämät tavaroihin liittyvät asiakirjat",
+    "tarkistaa saapuvan tavaran kunnon",
+    "varmistaa ohjeistuksen mukaisen paikan saapuvalle tavaralle",
+    "laskee saapuvan tavaran yksiköt oikein",
+    "tunnistaa kuljetuspakkaukset sekä kuljetus- ja varastointiyksiköt",
+    "vertaa saapuvaa lähetystä dokumentteihin ja ostotilaukseen",
+    "tekee jälkitoimituksen",
+    "tekee muistutuksen rahtikirjaan havaittavissa olevasta vauriosta",
+    "toimii vuorovaikutustilanteissa asiakkaiden kanssa Opiskelija käsittelee saapuvan tavaran Opiskelija",
+    "käyttää tarvittavia laitteita ja työvälineitä tavaran siirtämisessä ja käsittelyssä",
+    "käsittelee saapuvaa tavaraa turvallisesti",
+    "syöttää saapumistiedon päivityksen järjestelmään",
+    "tietää puutteellisen tai väärän toimituksen aiheuttamat toimenpiteet",
+    "tunnistaa ja merkitsee määräpoikkeamat järjestelmään",
+    "osaa toimia piilevän vaurion suhteen Opiskelija sijoittaa tavaran turvallisesti ja tarkoituksenmukaisesti Opiskelija",
+    "valitsee varastointivaatimusten mukaisen säilytyspaikan tuotteille",
+    "hyllyttää ja pinoaa tavaroita",
+    "tulkitsee hyllykuormitustaulukon tiedot",
+    "tietää kuormalavahyllystön rakenteen",
+    "osaa tunnistaa kuormalavahyllystön vauriot",
+    "tietää kuormalavahyllystön vaurioluokituksen perusteet",
+    "kirjaa havainnot",
+    "raportoi vaurioista",
+    "työskentelee turvallisesti ja ergonomisesti 91"
+  ],
+  "Tavaran keräily ja pakkaaminen": [
+    "käyttää keräilyssä digitaalisia tiedonsiirron välineitä",
+    "etsii tilauksen järjestelmästä tai verkkokaupan alustasta",
+    "tarkistaa tilauksen saatavuuden",
+    "järjestelee keräilydokumentit",
+    "suunnittelee keräilyn",
+    "varmistaa keräilyssä käyttämiensä laitteiden ja työvälineiden kunnon ennen käyttöönottoa",
+    "noudattaa työturvallisuusohjeita ja pukeutuu työturvallisuusvaatimusten mukaisesti",
+    "informoi esimiestä käyttämiensä laiteiden ja työvälineiden puutteista tai vioista Opiskelija aloittaa tavaran keräilyn Opiskelija",
+    "käyttää keräilyssä tarvittavia lähetyskohtaisia peruslaitteita ja työvälineitä",
+    "käyttää keräilydokumentteja",
+    "suorittaa keräilyn tavarankäsittelylaitteilla tai trukilla",
+    "työskentelee yhteistyössä asiakkaiden ja työpaikan muiden henkilöiden kanssa",
+    "välttää hävikin syntymistä työssään",
+    "noudattaa työturvallisuusohjeita",
+    "suorittaa keräilyn Opiskelija pakkaa tavaran Opiskelija",
+    "hallitsee oikeanlaisen pakkaustavan",
+    "käyttää oikeita pakkaus- ja kuljetusmerkintöjä",
+    "lajittelee jätteet 93"
+  ],
+  "Inventointi": [
+    "järjestelee inventointidokumentit",
+    "suunnittelee inventoinnin",
+    "varmistaa inventoinnissa käyttämiensä laitteiden ja työvälineiden kunnon ennen käyttöönottoa",
+    "kertoo, miksi inventoidaan",
+    "selvittää yrityksen käyttämän inventointimenetelmän",
+    "käyttää inventoinnissa digitaalisia tiedonsiirron välineitä",
+    "hakee tuotteen nimiketiedon perusteella järjestelmästä",
+    "varmistaa toimitusaikaa ja tilausmääriä",
+    "tarkastelee varaston valvonnan ja ohjauksen raportteja",
+    "arvioi varaston näkökulmasta poistuvien tuotteiden, tuotteiden kiertonopeuksien ja inventoinnin vaikutusta varaston arvoon",
+    "tunnistaa työn riskitekijät ja toimii työpaikan ohjeiden sekä työturvallisuusvaatimusten mukaisesti",
+    "huomioi toimintaympäriston edellyttävän turvallisuuteen vaikuttavat tekijät Opiskelija inventoi tavaran Opiskelija",
+    "hakee tuotteen järjestelmästä nimiketiedon perusteella",
+    "käyttää tarvittavia apuvälineitä ja laitteita inventoinnin tekemiseen",
+    "etsii tuotteen saldon järjestelmästä",
+    "selvittää tuotteen historiatiedon järjestelmässä olevan tiedon avulla",
+    "selvittää tuotteen tulossa olevat ja poistumisesta kertovat tilaustiedot",
+    "tekee tarvittavat toimenpiteet tuotteen saldon korjaamiseksi",
+    "arvioi tuotteen saldokorjauksen vaikutusta varaston arvoon 95"
+  ],
+  "Kuormalavahyllyn tarkistaminen": [
+    "tunnistaa kuormalavahyllyn tarkistamiseen liittyvät riskitekijät ja toimii työpaikan ohjeiden sekä työturvallisuusvaatimusten mukaisesti",
+    "havainnoi ja luokittaa hyllyn mahdollisen vaurion ja tulkitsee niiden syntymisen syitä",
+    "selvittää tärkeimpien kuormalavahyllystöjen tarkastamisen periaatteet sekä mitkä toimenpiteet kuormalavahyllystössä vaikuttavat ja millä tavalla hyllystön turvallisuuteen",
+    "tulkitsee kuormituskylttien tietoja",
+    "selvittää standardin SFS-EN 15635 mukaiset vauriotasot ja osaa perustella vaurioluokituksia sekä rajaa ja merkkaa työohjeiden mukaan työskentelyalueen",
+    "käyttää kuormalavahyllytarkastamiseen käytettäviä työkaluja sekä kykenee osoittamaan myös muita välineitä, joita voidaan käyttää tarkastamisen apuvälineinä",
+    "selvittää kuormalavahyllystöjen osalta vastuulliset osapuolet ja selvittää, miten vastuut jakautuvat. Opiskelija raportoi vauriot Opiskelija",
+    "varmistaa kuormalavahyllystön rakenteet",
+    "suorittaa kuormalavahyllytarkastuksen sekä dokumentoi tarkastuksen suunnitelmallisesti ja järjestelmällisesti",
+    "tekee sovelluksia tai tietokoneohjelmia hyödyntäen kuormalavahyllytarkastuksesta dokumentin.",
+    "kokeilee ja varmistaa tavarankäsittelylaitteiden toimivuuden ja turvallisuuden ennen käyttöönottoa",
+    "tekee raportointiohjeistuksen mukaisen raportin",
+    "työskentelee turvallisesti ja ergonomisesti 97"
+  ],
+  "Tavaran lähettäminen": [
+    "käyttää tavaran lähettämisessä digitaalisia tiedonsiirron välineitä 98",
+    "järjestelee lähtevään tavaraan liittyvät asiakirjat",
+    "suunnittelee lähtevän tavaran lähetyksen",
+    "varmistaa toimitusajan ja -tavan",
+    "varmistaa käyttämiensä laitteiden ja työvälineiden kunnon ennen käyttöönottoa",
+    "pukeutuu työturvallisuusvaatimuksen mukaiseen työasuun Opiskelija lähettää lähtevän tavaran Opiskelija",
+    "käyttää lähettämisessä peruslaitteita ja työvälineitä",
+    "suorittaa lähtevän tavaran käsittelyn tavarankäsittelylaitteilla tai trukilla",
+    "hallitsee tavaran käsittelyn",
+    "varmistaa pakkausmerkinnät käsitellessään lähtevää tavaraa",
+    "työskentelee yhteistyössä asiakkaiden ja työpaikan muiden henkilöiden kanssa",
+    "tekee kirjaukset järjestelmään",
+    "laatii rahtikirjan tai lähetysasiakirjan",
+    "valitsee oikean rahditusperusteen ja toimii sen mukaan",
+    "tunnistaa ja toimii omaa työtä koskevien toimituslausekkeiden mukaan",
+    "valitsee työnantajan ohjeiden mukaisesti rahtikuljetuksen",
+    "välttää hävikin syntymistä työssään",
+    "selvittää lähettäjän vastuut ja velvollisuudet kuormauksessa",
+    "noudattaa työturvallisuusohjeita",
+    "lajittelee jätteet",
+    "työskentelee turvallisesti ja ergonomisesti 99"
+  ],
+  "Luvanvaraisten tavaroiden varastoiminen": [
+    "tunnistaa elintarvike-, lääke- tai tullivarastoissa varastoitavat tuotteet",
+    "noudattaa työturvallisuusohjeita ja pukeutuu työturvallisuusvaatimusten mukaisesti",
+    "käyttää digitaalisia tiedonsiirron välineitä Opiskelija käsittelee ja varastoi luvanvaraisia tuotteita Opiskelija",
+    "tunnistaa luvanvaraisten aineiden varastointiin liittyvät dokumentit ja asiakirjat",
+    "tuntee säilytysolosuhdevaatimukset",
+    "tuntee luvanvaraisten tavaroiden varastointiin ja käsittelyyn liittyvän lainsäädännön",
+    "työskentelee yhteistyössä asiakkaiden ja työpaikan muiden henkilöiden kanssa Opiskelija pakkaa ja lähettää luvanvaraisia tuotteita Opiskelija",
+    "tunnistaa pakkausmerkinnät lähetyksessä",
+    "pakkaa luvanvaraisia tuotteita oikean pakkaustavan mukaisesti",
+    "lähettää luvanvaraisia tuotteita",
+    "tuntee pakkauksessa ja lähetyksessä käytettävät dokumentit ja asiakirjat",
+    "työskentelee ergonomisesti ja turvallisesti 101"
+  ],
+  "Terminaalissa toimiminen": [
+    "tarkistaa työtehtävässä käytettävän tavarankäsittelylaitteen tai trukin toimintakunnon ja turvallisuuden ennen käyttöönottoa",
+    "osaa käyttää terminaaleissa olevia koneita ja laitteita sekä osaa päivittäiset huoltotoimenpiteet",
+    "arvioi työkoneessa ilmenneiden vikojen ja puutteiden vaikutuksen vahinkoriskiin työkoneen käyttöönotossa ja suoritettavassa työtehtävässä",
+    "tuntee lainsäädännön velvoittamat vastuut ja velvollisuudet tavarankäsittelylaitteen tai trukin käytön osalta Opiskelija toimii työssään turvallisesti ja vastuullisesti Opiskelija",
+    "pukeutuu työtehtävän ja työturvallisuusvaatimusten edellyttämällä tavalla käyttäen työtehtävässä tarvittavia suojaimia",
+    "tunnistaa työn riskitekijät ja toimii työpaikan ohjeiden sekä työturvallisuusvaatimusten mukaisesti",
+    "tunnistaa omaan tilaansa liittyvät riskit sekä niiden vaikutukset työturvallisuuteen",
+    "työskentelee turvallisesti ja ergonomisesti",
+    "huolehtii työskentelyalueen siisteydestä ja puhtaudesta. Opiskelija aloittaa terminaalityötehtävän Opiskelija",
+    "suunnittelee saamansa työtehtävän annetun ennakkotiedon mukaisesti",
+    "varmistaa saapuvan tavaran oikean sijoittelun terminaalissa",
+    "huomioi olosuhteiden ja kelin vaikutuksen työskentelyyn sisä- ja ulkotiloissa",
+    "varmistaa lastattavan ajoneuvon paikallaan pysymisen",
+    "tarkistaa tavarankäsittelylaitteen tai trukin nosto- ja siirtokapasiteetin kuormituskyltin mukaisesti. Opiskelija suorittaa terminaalityötehtävän Opiskelija",
+    "tekee tarvittavat luennat lähetyksiin järjestelmään kuuluvilla laitteilla terminaalin eri toiminnoissa",
+    "selvittää toiminnanohjausjärjestelmästä toimitusten tiedot",
+    "tunnistaa tavaraan kiinnitetyt pakkaus- ja käsittelymerkinnät ja toimii niiden mukaan",
+    "käyttää digitaalisia tiedonsiirron välineitä",
+    "tulkitsee kuljetusasiakirjan ja osoitekortin sisällön",
+    "tunnistaa ja toimii omaa työtä koskevien toimituslausekkeiden mukaan",
+    "osaa tehdä tavaran vaurioitumisesta, vähenemisestä tai katoamisesta kirjallisen muistutuksen tiekuljetussopimuslain mukaisesti",
+    "laskee lähetykselle rahdituspainon ja tuntee käsiteltävät kuljetusyksiköt",
+    "tekee rahdituspainomuutokset",
+    "merkitsee pakkaamansa lähetykset ja kuljetusyksiköt",
+    "siirtää tavaran oikealle lähtöalueelle tai muuhun jatkokäsittelypaikkaan",
+    "kerää lähetykset ja kuljetusyksiköt lastausjärjestyksen mukaisesti lähtöalueella",
+    "sijoittelee lähetykset ja kuljetusyksiköt kuormatilaan turvallisesti ja oikeassa järjestyksessä sekä välittää tiedon kuljettajalle",
+    "käyttää laiturisiltaa turvallisesti",
+    "varmistaa kuormatilan kunnon",
+    "toimii lastatessaan ajoneuvoa kuormatekijälle kuuluvien vastuiden ja velvollisuuksien mukaisesti kuormaustehtävässä",
+    "kiinnittää kuorman, kuorman kiinnityksen periaatteiden mukaisesti",
+    "käyttää kuormansidonta- ja tuentavälineitä oikein",
+    "määrittelee kuormatilakohtaisesti kantavuuden sekä tietää muut tärkeät massat ja mitat lastausvaiheessa. 105",
+    "tietää kuljetusten aikataulutuksen ja terminaaliverkoston yhteistoiminnan merkityksen suhteessa palvelulupaukseen",
+    "toimii vuorovaikutuksessa erilaisissa asiakaspalvelutilanteissa",
+    "työskentelee yhteistyössä muiden alueen toimijoiden ja asiakkaiden kanssa",
+    "toimii työskentelyn päättyessä ohjeiden ja määräysten mukaisesti."
+  ],
+  "Vaarallisten aineiden käsitteleminen": [
+    "tunnistaa saapuvan lähetyksen vaarallisen aineen perustuen sen merkintöihin ja asiakirjoihin",
+    "purkaa vaarallisia aineita sisältävän lähetyksen turvallisesti noudattaen asetuksia ja määräyksiä",
+    "selvittää tavaran vastaanottajan ja kuorman purkajan vastuut ja velvollisuudet",
+    "selvittää vaarallisten aineiden vastaanottoa koskevat määräykset",
+    "sijoittaa vaaralliset aineet vastaanotossa niille määritellyille paikoille ja tietää vaarallisten aineiden sijoittelua koskevat määräykset",
+    "siirtää saapuneen vaarallisen aineen sille määritellylle paikalle. Opiskelija käsittelee vaarallisia aineita varastossa Opiskelija",
+    "etsii vaarallisten aineiden varastointia koskevat määräykset ja asetukset käyttäen eri tietolähteitä",
+    "selvittää vaarallisten aineiden asiakirjoja koskevat määräykset ja lait",
+    "tuntee vaarallisen aineen käyttöturvallisuustiedotteen ja siitä säädetyt määräykset",
+    "etsii käyttöturvallisuustiedotteesta varastointia ja käsittelyä koskevat määräykset",
+    "varastoi vaarallisen aineen sille varatulle varastointipaikalle",
+    "selvittää vaarallisten aineiden varastoinnissa käytettävästä kalustosta ja laitteistosta säädetyt määräykset",
+    "selvittää kemikaalien varastointia valvovat viranomaiset ja työpaikan vaarallisten aineiden ja kemikaalien käsittelyn ja varastoinnin vastuuhenkilöt",
+    "toimia onnettomuustilanteessa käyttäen oikeita pelastusvälineitä ja suojavälineitä. Opiskelija suorittaa vaarallisten aineiden lastauksen ja lähetyksen Opiskelija",
+    "valmistelee vaarallisia aineita sisältävän lähetyksen noudattaen pakkaamisesta ja lähettämisestä annettuja määräyksiä",
+    "määrittää vaaralliselle aineelle määräyksen mukaisesti oikean luokan",
+    "valmistelee asiakirjat ja varmistaa kollin merkintöjen oikeellisuuden",
+    "noudattaa vaarallisten aineiden yhteenkuormauksesta annettuja määräyksiä",
+    "selvittää rajoitetussa määrin pakkaamisen periaatteen ja osaa määritellä aineen mahdollisen rajoitetun määrän käyttöturvallisuustiedotteesta",
+    "etsii käyttöturvallisuustiedotteesta mitä määräyksiä aineesta on annettu kuljetuksessa kuljetusmuodoittain",
+    "selvittää vaarallisten aineiden lastauksessa huomioon otettavat asiat 107"
+  ],
+  "Tavaran kuljettaminen": [
+    "suorittaa B -luokan ajo-oikeuden",
+    "esittää ajo-oikeuteen liittyvät luvat ja pätevyydet",
+    "tekee lähtötarkastuksen käyttämäänsä ajoneuvoon",
+    "varmistaa ajoneuvon tieliikennekelpoisuuden",
+    "paikantaa mahdolliset viat ja tekee vikailmoituksen",
+    "varmistaa ajoneuvon tarvitseman käyttövoiman riittävyyden työtehtävän aikana",
+    "suorittaa kuljettajalle kuuluvat päivittäiset huoltotoimet",
+    "tarkastaa ja valmistelee kuormatilan",
+    "tarkastaa ajoneuvon asiapaperit",
+    "selvittää ajoneuvon kantavuuden ja kuormituskyvyn",
+    "varmistaa kuormauksessa vaarallisten aineiden vapaarajan",
+    "kuormaa ajoneuvon purkujärjestyksen mukaan",
+    "varmistaa kuorman säädösten mukaisen kiinnityksen",
+    "ylläpitää ajoneuvon ja työympäristön siisteyttä. Opiskelija suorittaa kuljetustehtävän Opiskelija",
+    "suunnittelee kuljetustehtävään soveltuvan reitin",
+    "suunnittelee tavaran kuljetuksen ja aikataulun",
+    "käyttää kuljetusasiakirjoja ja tekee tarvittaessa sähköiset kirjaukset",
+    "käyttää tarvittaessa tavaran kuljetuksissa kuormaukseen tarvittavia lisälaitetta ja välinettä",
+    "noudattaa liikennesääntöjä sekä olosuhteiden edellyttämää huolellisuutta ja varovaisuutta",
+    "ennakoi toisten tienkäyttäjien toiminnan vaaran ja vahingon välttämiseksi ja turvallisen liikenteen edistämiseksi",
+    "ajaa taloudellisesti ja ennakoivasti vaaratilanteita välttäen",
+    "tunnistaa muuttuvat olosuhteet ja varautuu niihin",
+    "toimii asiakkaan kanssa vuorovaikutustilanteessa",
+    "informoi asiakasta työtehtävän edellyttämällä tavalla",
+    "toimi asiakassuhteita vaarantamatta",
+    "käyttää ajoneuvossaan olevia kuljettajaa avustavia järjestelmiä turvallisesti ja tunnistaa niihin mahdollisesti liittyvät riskit ja erityispiirteet.",
+    "työskentelee turvallisesti ja ergonomisesti Opiskelija lopettaa kuljetustehtävän Opiskelija",
+    "pysäköi ajoneuvon turvallisesti tarkoituksen mukaiseen paikkaan",
+    "pysäköitäessä varmistaa ajoneuvon paikallaan pysymisen ja lukitsee ajoneuvon",
+    "raportoi ajoneuvossa mahdollisesti ilmenneistä vioista",
+    "huolehtii ajoneuvon kunnosta ja siisteydestä. 109"
+  ],
+  "Paikallistuntemus ja reittisuunnittelu": [
+    "osaa paikallistaa valitun kaupunkiseudun eri kuntien sijainnit ja rajat",
+    "tuntee valitun kaupunkiseudun pääväylät ja kehätiet",
+    "tuntee valitun kaupunkiseudun suurimpien henkilöliikenteen asemien ja terminaalien sijainnit",
+    "tuntee valitun kaupunkiseudun yleisimmät ja käytetyimmät henkilöliikenteen solmukohdat, jossa tapahtuu kuljetusvaihtoja",
+    "tuntee valitun kaupunkiseudun lentoasemat ja henkilöliikenteen satamat",
+    "tuntee valitun kaupunkiseudun tunnetuimmat turistikohteet ja yleiset käytänteet niissä",
+    "tuntee valitun kaupunkialueen yleisimmät yleisötilaisuus- ja asiointipaikat",
+    "tuntee valitun kaupunkialueen yleisimmät pysäköintialueet ja toimintatavat niissä toimiessaan henkilöliikenteen kuljettajana",
+    "osaa suunnitella tarkoituksen mukaisen reittisuunnitelman",
+    "osaa suunnitella tarkoituksenmukaisen poikkeus- ja korvausreitin",
+    "osaa arvioida valitun kaupunkiseudun liikenteen ruuhka-ajat ja liikenteen ruuhkaantumispaikat sekä niiden vaikutuksen ajoaikoihin ja ajoreitteihin",
+    "osaa arvioija liikenneruuhkan vaikutuksen taloudellisuuteen ja ympäristöön",
+    "osaa tarvittaessa hyödyntää käytössään olevia ajonseurantalaitteita ja karttasovelluksia",
+    "osaa huomioida ajankohtaistiedotteet, jotka vaikuttavat reitin valintaan ja kuljetukseen",
+    "osaa suunnistaa käyttämäänsä reittiä turvallisesti ja asiakaslähtöisesti."
+  ]
+};
+  const GENERAL=[];
+  const COMPLETION_CRITERIA=new Set([
+    "suorittaa B ja C -luokan ajo-oikeuden","suorittaa vaarallisten aineiden (ADR) kappaletavarakuljetuksiin oikeuttavan perusajoluvan","suorittaa C -luokan ajo-oikeuden","suorittaa Drone-ilma-aluksen lennättämistä koskevan A1/A3-verkkoteoriakokeen","suorittaa T -luokan ajo-oikeuden","suorittaa B ja D -luokan ajo-oikeuden","suorittaa D -luokan ajo-oikeuden","suorittaa D1-luokan ajo-oikeuden","suorittaa D-luokan ajo-oikeuden","suorittaa D1 -luokan ajo-oikeuden","suorittaa B -luokan ajo-oikeuden","suorittaa lainsäädännön vaatimat luvat taksin kuljettamiseen","suorittaa B, C ja CE luokan ajo-oikeuden","suorittaa CE ajo-oikeuden","suorittaa CE -luokan ajo-oikeuden"
+  ]);
+  const PART_COMPLETION_CRITERIA=new Set([
+    "Linja-autonkuljettajana työskentely\u0000hallitsee ensiavun antamisen perusteet tavallisissa ensiapua vaativissa tilanteissa"
+  ]);
+  const COMPLETION_LABELS={completed:'Suoritettu','not-completed':'Ei suoritettu',na:'Ei arvioida tässä näytössä (N/A)'};
+  const DEMONSTRATION_TAIL='Siltä osin kuin tutkinnon osassa vaadittua ammattitaitoa ei voida arvioida näytön perusteella, ammattitaidon osoittamista täydennetään yksilöllisesti muilla tavoin.';
+  const DEMONSTRATION_STARTS={
+    'Logistiikka-alan työympäristössä toimiminen':'Opiskelija osoittaa ammattitaitonsa näytössä työskentelemällä turvallisesti logistiikka-alan työtehtävissä.',
+    'Kuorma-autonkuljettajana työskentely':'Opiskelija osoittaa ammattitaitonsa näytössä työpaikalla tekemällä käytännön työtehtävissä ajoneuvon lähtötarkastuksen ja ajotehtävään sopivaksi varustelun sekä suorittaan ajotehtävän kuorma-autolla.',
+    'Kappaletavaran kuljettaminen':'Opiskelija osoittaa ammattitaitonsa näytössä käytännön työtehtävissä suorittamalla työtehtävän kappaletavarakuljetustehtävässä kuorma-autolla. Työtehtävänä on suunnitella ja toteuttaa kappaletavarakuljetus.',
+    'Lämpösäädeltyjen elintarvikkeiden kuljettaminen':'Opiskelija osoittaa ammattitaitonsa näytössä käytännön työtehtävissä suorittamalla lämpösäädellyn elintarvikekuljetustehtävän kuorma-autolla tai yhdistelmäajoneuvolla.',
+    'Maasiirtokuljetuksen suorittaminen':'Opiskelija osoittaa ammattitaitonsa näytössä käytännön työtehtävissä suorittamalla työtehtävän maasiirtokuljetustehtävässä kuorma-autolla. Työtehtävänä on suunnitella ja toteuttaa maasiirtokuljetus.',
+    'Dronen ohjaaminen':'Opiskelija osoittaa ammattitaitonsa näytössä ohjaamalla Drone-ilma-alusta tarkoituksen mukaisessa käyttöympäristössä.',
+    'Tavarankäsittelylaitteiden käyttö ja trukinkuljettajana työskentely':'Opiskelija osoittaa ammattitaitonsa näytössä tekemällä työtehtäviä käyttämällä tavarankäsittelylaitetta sekä trukkia.',
+    'Työkoneen kuljettajana työskentely':'Opiskelija osoittaa ammattitaitonsa näytössä käytännön työtehtävissä toimimalla ajettavan työkoneen kuljettajana, kuten kaivukoneet, kuormaajat ja traktorit.',
+    'Yhdyskuntajätteiden kuljettaminen':'Opiskelija osoittaa ammattitaitonsa näytössä käytännön työtehtävissä suorittamalla työtehtävän yhdyskuntajätekuljetustehtävässä kuorma-autolla tai yhdistelmäajoneuvolla. Työtehtävänä on suunnitella ja toteuttaa yhdyskuntajätekuljetus.',
+    'Linja-autonkuljettajana työskentely':'Opiskelija osoittaa ammattitaitonsa näytössä työpaikalla käytännön työtehtävissä suorittaen ajoneuvoon lähtötarkastuksen ja varustellen sen ajotehtävään sopivaksi. Ajotehtävä suoritetaan linja-autolla.',
+    'Kaupunki- ja seutuliikenteen kuljettajana työskentely':'Opiskelija osoittaa ammattitaitonsa näytössä työpaikalla käytännön työtehtävissä linja-autolla linjaliikenteessä kaupunki- tai seutuliikenteen tehtävässä.',
+    'Palveluliikenteen kuljettajana työskentely':'Opiskelija osoittaa ammattitaitonsa näytössä työpaikalla käytännön työtehtävissä 1+8-paikkaisella henkilöautolla tai linja-autolla palveluliikenteen kuljetuksessa.',
+    'Kaukoliikenteen kuljettajana työskentely':'Opiskelija osoittaa ammattitaitonsa näytössä työpaikalla käytännön työtehtävissä linja-autolla kaukoliikenteen reittiliikenteessä.',
+    'Tilausliikenteen kuljettajana työskentely':'Opiskelija osoittaa ammattitaitonsa näytössä työpaikalla käytännön työtehtävissä linja-autolla tilausliikenteen kuljetuksessa.',
+    'Erityisryhmien kanssa toimiminen':'Opiskelija osoittaa ammattitaitonsa näytössä työpaikalla käytännön työtehtävissä kohtaamalla erityisryhmän asiakkaan ja avustamalla hänet ajoneuvoon tai ajoneuvosta.',
+    'Linja-autorahtina kuljetettavan tavaran käsittely':'Opiskelija osoittaa ammattitaitonsa näytössä työpaikalla käytännön työtehtävissä tekemällä tavarakuorman linja-auton tavaratilaan käyttäen apuna kuormankäsittelyvälineitä.',
+    'Koulukuljetuksen kuljettajana työskentely':'Opiskelija osoittaa ammattitaitonsa näytössä työpaikalla käytännön työtehtävissä henkilö- tai linja-autolla päivittäisissä koulun, kunnan, koulutusyhtymän tai muun laitoksen tilaamissa koulukuljetuksissa.',
+    'Taksiliikenteen kuljettajana työskentely':'Opiskelija osoittaa ammattitaitonsa näytössä työpaikalla käytännön työtehtävissä taksiliikenteen kuljetuksessa.',
+    'Yhdistelmäajoneuvonkuljettajana työskentely':'Opiskelija osoittaa ammattitaitonsa näytössä työpaikalla käytännön työtehtävissä suorittaen ajoneuvoon lähtötarkastuksen ja varustellen sen ajotehtävään sopivaksi. Ajotehtävä suoritetaan yhdistelmäajoneuvolla.',
+    'Kappaletavaran kuljettaminen yhdistelmäajoneuvolla':'Opiskelija osoittaa ammattitaitonsa näytössä käytännön työtehtävissä suorittamalla työtehtävän kappaletavarakuljetustehtävässä yhdistelmäajoneuvolla. Työtehtävänä on suunnitella ja toteuttaa kappaletavarakuljetus.',
+    'Maatalouden tuotteiden kuljettaminen yhdistelmäajoneuvolla':'Opiskelija osoittaa ammattitaitonsa näytössä käytännön työtehtävissä suorittamalla maatalouden alkutuotannon tuotteiden tai alkutuotantoon liittyvien tuotteiden kuljetustehtävän yhdistelmäajoneuvolla. Työtehtävänä on suunnitella ja toteuttaa maatalouselinkeinoon liittyvä kuljetus.',
+    'Raaka-aineiden kuljettaminen':'Opiskelija osoittaa ammattitaitonsa näytössä käytännön työtehtävissä suorittamalla työtehtävän kiertotalouden, teollisuuden tai energiaraaka-ainekuljetustehtävässä kuorma-autolla tai yhdistelmäajoneuvolla. Työtehtävänä on suunnitella ja toteuttaa raaka-ainekuljetus.',
+    'Tavaran vastaanotto ja säilyttäminen':'Opiskelija osoittaa ammattitaitonsa näytössä tekemällä vastaanottoon ja säilyttämiseen liittyviä työtehtäviä varastotyöympäristössä.',
+    'Tavaran keräily ja pakkaaminen':'Opiskelija osoittaa osaamisensa näytössä tunnistamalla pakkausmerkintöjä, käsittelemällä tavaraa säilytyksessä ja keräilyssä ja sijoittamalla tavarat varastoon.',
+    'Inventointi':'Opiskelija osoittaa ammattitaitonsa näytössä tekemällä inventointiin liittyviä työtehtäviä varastotyöympäristössä.',
+    'Kuormalavahyllyn tarkistaminen':'Opiskelija osoittaa ammattitaitonsa näytössä tarkastaa kuormalavaturvallisuuden varasto- tai terminaaliympäristössä.',
+    'Tavaran lähettäminen':'Opiskelija osoittaa ammattitaitonsa näytössä tekemällä lähettämiseen liittyviä työtehtäviä varastotyöympäristössä.',
+    'Luvanvaraisten tavaroiden varastoiminen':'Opiskelija osoittaa osaamisensa näytössä tunnistamalla pakkausmerkintöjä, käsittelemällä tavaraa säilytyksessä ja keräilyssä ja sijoittamalla tavarat varastoon.',
+    'Terminaalissa toimiminen':'Opiskelija osoittaa ammattitaitonsa näytössä työpaikalla käytännön työtehtävissä tavaraterminaalissa.',
+    'Vaarallisten aineiden käsitteleminen':'Opiskelija osoittaa ammattitaitonsa näytössä käsittelemällä vaarallisiksi luokiteltuja aineita varasto- ja/tai terminaaliympäristössä.',
+    'Tavaran kuljettaminen':'Opiskelija osoittaa ammattitaitonsa näytössä käytännön työtehtävissä suorittaen tavaran kuljetukseen tarkoitetettuun ajoneuvoon lähtötarkastuksen, kuormaamisen sekä kuljetustehtävän.',
+    'Paikallistuntemus ja reittisuunnittelu':'Opiskelija osoittaa ammattitaitonsa näytössä osoittamalla paikallistuntemuksen ja reittisuunnittelun osaamisensa käytännön kuljetustehtävässä.'
+  };
+  const demonstrationMethodFor=name=>`${DEMONSTRATION_STARTS[name]||'Opiskelija osoittaa ammattitaitonsa näytössä tutkinnon osan ammattitaitovaatimusten mukaisissa käytännön työtehtävissä.'} ${DEMONSTRATION_TAIL}`;
+  const ASSESSMENT_SCALE=[
+    ['Tyydyttävä 1',['toteuttaa työn ohjeiden mukaisesti','toimii yhteistyökykyisesti','tarvitsee joissakin tilanteissa lisäohjeita','hyödyntää työssä tarvittavaa perustietoa','muuttaa toimintaansa saamansa palautteen mukaisesti']],
+    ['Tyydyttävä 2',['toteuttaa työn oma-aloitteisesti ja ohjeiden mukaisesti','toimii yhteistyökykyisesti ja vuorovaikutteisesti','tarvitsee vain harvoissa tilanteissa lisäohjeita','hyödyntää työssä tarvittavaa tietoa tarkoituksenmukaisesti','muuttaa toimintaansa saamansa palautteen ja omien havaintojen mukaisesti']],
+    ['Hyvä 3',['toteuttaa työkokonaisuuden itsenäisesti','toimii yhteistyökykyisesti ja aloitteellisesti vuorovaikutustilanteissa','selviytyy tavanomaisista ongelmanratkaisutilanteista','hyödyntää työssä tarvittavaa tietoa monipuolisesti','arvioi suoriutumistaan realistisesti']],
+    ['Hyvä 4',['suunnittelee ja toteuttaa työkokonaisuuden itsenäisesti','toimii yhteistyökykyisesti ja rakentavasti vuorovaikutustilanteissa','selviytyy ongelmanratkaisutilanteista hyödyntäen monipuolisia ratkaisutapoja','soveltaa työssä tarvittavaa tietoa monipuolisesti ja perustellusti','arvioi suoriutumistaan realistisesti sekä tunnistaa vahvuuksiaan ja kehittämisen kohteitaan']],
+    ['Kiitettävä 5',['suunnittelee ja toteuttaa työkokonaisuuden itsenäisesti ottaen huomioon muut toimijat','toimii yhteistyökykyisesti ja rakentavasti haastavissakin vuorovaikutustilanteissa','soveltaa työssä tarvittavaa tietoa ongelmanratkaisutilanteissa monipuolisesti ja kriittisesti','esittää työhön ja toimintaympäristöön liittyviä perusteltuja kehittämisehdotuksia','arvioi suoriutumistaan realistisesti ja esittää perusteltuja ratkaisuja osaamisensa kehittämiseen','ymmärtää oman työnsä merkityksen osana laajempaa kokonaisuutta']]
+  ];
+  const assessmentScaleHtml=()=>'<h2>Arviointiasteikko 1–5</h2><table class="scale-table"><tbody>'+ASSESSMENT_SCALE.map(([level,items])=>'<tr><th>'+level+'</th><td><ul>'+items.map(item=>'<li>'+item+'</li>').join('')+'</ul></td></tr>').join('')+'</tbody></table>';
+  const SPECIFIC={};
+  const blank=()=>({path:'service',info:{demoId:'',place:'',schoolName:'',workName:'',date:new Date().toISOString().slice(0,10)},selected:[],active:0,ratings:{},completions:{},notes:{},finalGrades:{},signatures:{}});let state;try{state=Object.assign(blank(),JSON.parse(localStorage.getItem('nayttoarviointi-demo')||'{}'));state.info=Object.assign(blank().info,state.info||{});state.selected=state.selected||[];state.notes=state.notes||{};state.completions=state.completions||{}}catch{state=blank()}
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>e.classList.remove('show'),2800)},save=()=>{localStorage.setItem('nayttoarviointi-demo',JSON.stringify(state));$('#saveText').textContent='Tallennettu tälle laitteelle'},dateLabel=v=>v?new Date(v+'T12:00:00').toLocaleDateString('fi-FI'):'—',escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const part=x=>({id:x[0],name:x[0],osp:x[1]}),allParts=()=>{const p=PARTS[state.path];return [...p.required.map(part),...p.optional.map(part)]},selectedParts=()=>{const map=new Map(allParts().map(x=>[x.id,x]));return state.selected.map(id=>map.get(id)).filter(Boolean)},criteriaFor=name=>CRITERIA[name]||GENERAL,isCompletion=(part,text)=>COMPLETION_CRITERIA.has(text)||PART_COMPLETION_CRITERIA.has(part.name+'\u0000'+text),criterionValue=(part,index,text)=>isCompletion(part,text)?COMPLETION_LABELS[state.completions[part.id]?.[index]]||'—':state.ratings[part.id]?.[index]||'—',assessedCount=part=>criteriaFor(part.name).filter((text,index)=>isCompletion(part,text)?Boolean(state.completions[part.id]?.[index]):Boolean(state.ratings[part.id]?.[index])).length;
+  function show(n){$$('.screen').forEach(s=>s.classList.remove('active'));$('#screen'+n).classList.add('active');$$('.step').forEach(s=>{const v=+s.dataset.step;s.classList.toggle('active',v===n);s.classList.toggle('done',v<n)});if(n===2)renderSelection();if(n===3)renderEvaluation();if(n===4)renderReport();window.scrollTo({top:0,behavior:'smooth'})}
+  function loadInputs(){for(const k in state.info){const e=$('#'+k);if(e)e.value=state.info[k]||''}$$('.path').forEach(b=>b.classList.toggle('selected',b.dataset.path===state.path))}function captureInputs(){for(const k in state.info){const e=$('#'+k);if(e)state.info[k]=e.value.trim()}save()}
+  function renderSelection(){captureInputs();const p=PARTS[state.path];$('#selectedPath').textContent=p.name;$('#selectionInfo').textContent='Logistiikan perustutkinto'+(state.info.demoId?' · '+state.info.demoId:'');const group=(name,list)=>`<section class="group"><button class="group-title" type="button"><b>${name} tutkinnon osat</b><span><i>⌄</i> Avaa / sulje</span></button><div class="group-body">${list.map(item=>`<label class="choice"><input class="part-check" type="checkbox" value="${item.id}" ${state.selected.includes(item.id)?'checked':''}><span><b>${item.name}</b><span>${item.osp} osp</span></span></label>`).join('')}</div></section>`;$('#partGroups').innerHTML=group('Pakolliset',p.required.map(part))+group('Valinnaiset',p.optional.map(part));$$('.group-title').forEach(b=>b.onclick=()=>b.closest('.group').classList.toggle('closed'));$$('.part-check').forEach(i=>i.onchange=()=>{state.selected=$$('.part-check:checked').map(x=>x.value);$('#selectedCount').textContent=state.selected.length;save()});$('#selectedCount').textContent=state.selected.length}
+  function renderModuleList(){const items=selectedParts();$('#sidePath').textContent=PARTS[state.path].name;$('#moduleList').innerHTML=items.map((p,i)=>{const total=criteriaFor(p.name).length,d=assessedCount(p);return `<button class="module ${i===state.active?'active':''}" data-module="${i}"><i class="dot ${d===total&&total?'done':''}"></i><span>${p.name}</span><small>${d===total?'valmis':d+'/'+total}</small></button>`}).join('');$$('.module').forEach(b=>b.onclick=()=>{state.active=+b.dataset.module;save();renderEvaluation()})}
+  function renderEvaluation(){const parts=selectedParts();if(!parts.length){$('#evaluationContent').innerHTML='<div class="empty"><h1>Ei valittuja tutkinnon osia</h1><p>Valitse vähintään yksi tutkinnon osa ennen arviointia.</p><button class="primary" id="backToParts">Valitse tutkinnon osat</button></div>';$('#backToParts').onclick=()=>show(2);return}if(state.active>=parts.length)state.active=0;renderModuleList();const p=parts[state.active],cs=criteriaFor(p.name),r=state.ratings[p.id]||{},d=cs.filter((_,i)=>r[i]).length;const cards=cs.map((text,i)=>`<article class="criterion" id="criterion-${i}"><div class="criterion-head"><span class="bullet">•</span><h2>${text}</h2></div><div class="grading"><label>Arviointi</label>${[1,2,3,4,5].map(n=>`<button class="grade ${r[i]===n?'selected':''}" data-rating="${n}" data-criterion="${i}" type="button">${n}</button>`).join('')}</div></article>`).join('');$('#evaluationContent').innerHTML=`<div class="title-row"><div><h1>${p.name}</h1><p class="sub">Tutkinnon osa · ${p.osp} osaamispistettä</p></div><div class="progress-box"><b>${d}/${cs.length} arvioitu</b><span>Keskiarvo: ${d?(cs.reduce((a,_,i)=>a+(r[i]||0),0)/d).toFixed(1):'—'}</span></div></div><div class="eval-grid"><section><div class="context"><div><span>Näytön tunniste</span><b>${state.info.demoId||'—'}</b></div><div><span>Näyttöpaikka</span><b>${state.info.place||'—'}</b></div><div><span>Arviointipäivä</span><b>${dateLabel(state.info.date)}</b></div></div><div class="criteria">${cards}</div></section><nav class="quicknav"><h3>Tässä tutkinnon osassa</h3><p>Siirry arviointikohteeseen</p>${cs.map((t,i)=>`<button class="quick" data-target="criterion-${i}" type="button">${i+1}. ${t}<small>${r[i]?'Arviointi '+r[i]:'Ei vielä arvioitu'}</small></button>`).join('')}<hr><div class="nextprev"><button id="previousModule" type="button">← Edellinen</button><button id="nextModule" type="button">Seuraava →</button></div></nav><div class="notes"><label for="moduleNotes">Huomiot</label><textarea id="moduleNotes" placeholder="Kirjaa tarvittaessa huomioita…">${escapeHtml(state.notes[p.id]||'')}</textarea></div></div><div class="eval-finish"><button class="secondary" id="backToPartsBottom" type="button">← Palaa tutkinnon osien valintaan</button><button class="primary" id="toSummary" type="button">Siirry yhteenvetoon →</button></div>`;$$('.grade').forEach(b=>b.onclick=()=>{state.ratings[p.id]=state.ratings[p.id]||{};state.ratings[p.id][b.dataset.criterion]=+b.dataset.rating;save();renderEvaluation()});$('#moduleNotes').oninput=e=>{state.notes[p.id]=e.target.value;save()};$$('.quick').forEach(b=>b.onclick=()=>$('#'+b.dataset.target).scrollIntoView({behavior:'smooth',block:'center'}));$('#previousModule').onclick=()=>{state.active=Math.max(0,state.active-1);save();renderEvaluation()};$('#nextModule').onclick=()=>{state.active=Math.min(parts.length-1,state.active+1);save();renderEvaluation()};$('#backToPartsBottom').onclick=()=>show(2);$('#toSummary').onclick=()=>show(4);$('#mobileModules').onclick=()=>toast(parts.map((x,i)=>(i+1)+'. '+x.name).join(' · '))}
+  function renderEvaluation(){
+    const parts=selectedParts();
+    if(!parts.length){$('#evaluationContent').innerHTML='<div class="empty"><h1>Ei valittuja tutkinnon osia</h1><p>Valitse vähintään yksi tutkinnon osa ennen arviointia.</p><button class="primary" id="backToParts">Valitse tutkinnon osat</button></div>';$('#backToParts').onclick=()=>show(2);return}
+    if(state.active>=parts.length)state.active=0;
+    renderModuleList();
+    const p=parts[state.active],cs=criteriaFor(p.name),ratings=state.ratings[p.id]||{},done=assessedCount(p);
+    const numeric=cs.map((text,index)=>isCompletion(p,text)?null:ratings[index]).filter(Boolean);
+    const average=numeric.length?(numeric.reduce((sum,value)=>sum+value,0)/numeric.length).toFixed(1):'—';
+    const cards=cs.map((text,index)=>{
+      const controls=isCompletion(p,text)
+        ?'<div class="completion"><label>Suoritusmerkintä</label>'+Object.entries(COMPLETION_LABELS).map(([key,label])=>'<button class="completion-choice '+key+' '+(state.completions[p.id]?.[index]===key?'selected':'')+'" data-completion="'+key+'" data-criterion="'+index+'" type="button">'+label+'</button>').join('')+'</div>'
+        :'<div class="grading"><label>Arviointi</label>'+[1,2,3,4,5].map(value=>'<button class="grade '+(ratings[index]===value?'selected':'')+'" data-rating="'+value+'" data-criterion="'+index+'" type="button">'+value+'</button>').join('')+'</div>';
+      return '<article class="criterion" id="criterion-'+index+'"><div class="criterion-head"><span class="bullet">•</span><h2>'+escapeHtml(text)+'</h2></div>'+controls+'</article>';
+    }).join('');
+    const quick=cs.map((text,index)=>'<button class="quick" data-target="criterion-'+index+'" type="button">'+(index+1)+'. '+escapeHtml(text)+'<small>'+escapeHtml(isCompletion(p,text)?criterionValue(p,index,text):ratings[index]?'Arviointi '+ratings[index]:'Ei vielä arvioitu')+'</small></button>').join('');
+    $('#evaluationContent').innerHTML='<div class="title-row"><div><h1>'+escapeHtml(p.name)+'</h1><p class="sub">Tutkinnon osa · '+p.osp+' osaamispistettä</p></div><div class="progress-box"><b>'+done+'/'+cs.length+' käsitelty</b><span>Keskiarvo: '+average+'</span></div></div><div class="eval-grid"><section><div class="context"><div><span>Näytön tunniste</span><b>'+escapeHtml(state.info.demoId||'—')+'</b></div><div><span>Näyttöpaikka ja yritys</span><b>'+escapeHtml(state.info.place||'—')+'</b></div><div><span>Arviointipäivä</span><b>'+dateLabel(state.info.date)+'</b></div></div><details class="assessment-scale"><summary>Arviointiasteikko 1–5</summary><div>'+assessmentScaleHtml()+'</div></details><div class="criteria">'+cards+'</div><section class="demonstration-method"><h2>Ammattitaidon osoittamistavat</h2><p>'+escapeHtml(demonstrationMethodFor(p.name))+'</p></section></section><nav class="quicknav"><h3>Tässä tutkinnon osassa</h3><p>Siirry arviointikohteeseen</p>'+quick+'<hr><div class="nextprev"><button id="previousModule" type="button">← Edellinen</button><button id="nextModule" type="button">Seuraava →</button></div></nav><div class="notes"><label for="moduleNotes">Huomiot</label><textarea id="moduleNotes" placeholder="Kirjaa tarvittaessa huomioita…">'+escapeHtml(state.notes[p.id]||'')+'</textarea></div></div><div class="eval-finish"><button class="secondary" id="backToPartsBottom" type="button">← Palaa tutkinnon osien valintaan</button><button class="primary" id="toSummary" type="button">Siirry yhteenvetoon →</button></div>';
+    $$('.grade').forEach(button=>button.onclick=()=>{state.ratings[p.id]=state.ratings[p.id]||{};state.ratings[p.id][button.dataset.criterion]=+button.dataset.rating;save();renderEvaluation()});
+    $$('.completion-choice').forEach(button=>button.onclick=()=>{state.completions[p.id]=state.completions[p.id]||{};state.completions[p.id][button.dataset.criterion]=button.dataset.completion;save();renderEvaluation()});
+    $('#moduleNotes').oninput=event=>{state.notes[p.id]=event.target.value;save()};
+    $$('.quick').forEach(button=>button.onclick=()=>$('#'+button.dataset.target).scrollIntoView({behavior:'smooth',block:'center'}));
+    $('#previousModule').onclick=()=>{state.active=Math.max(0,state.active-1);save();renderEvaluation()};
+    $('#nextModule').onclick=()=>{state.active=Math.min(parts.length-1,state.active+1);save();renderEvaluation()};
+    $('#backToPartsBottom').onclick=()=>show(2);
+    $('#toSummary').onclick=()=>show(4);
+    $('#mobileModules').onclick=()=>toast(parts.map((x,i)=>(i+1)+'. '+x.name).join(' · '));
+  }
+  const missingFinalGrades=()=>selectedParts().filter(part=>!state.finalGrades[part.id]);
+  const requireFinalGrades=()=>{const missing=missingFinalGrades();if(missing.length){const select=$$('.report-final').find(element=>element.dataset.id===missing[0].id);select?.classList.add('missing');select?.focus();toast(`Anna arvosana: ${missing[0].name}`);return false}if(!state.reviewProcedureAcknowledged){const acknowledgement=$('#reviewProcedureAcknowledged');acknowledgement?.focus();toast('Vahvista, että opiskelija on saanut tiedon arvioinninoikaisumenettelystä.');return false}return true};
+  function renderReport(){const parts=selectedParts(),noteParts=parts.filter(p=>(state.notes[p.id]||'').trim()),notesSection=$('#reportNotes'),averageFor=p=>{const values=criteriaFor(p.name).map((text,index)=>isCompletion(p,text)?null:state.ratings[p.id]?.[index]).filter(Boolean);return values.length?(values.reduce((sum,value)=>sum+value,0)/values.length).toFixed(1).replace('.',','):'—'};if(!$('#reportAssessments'))notesSection.insertAdjacentHTML('beforebegin','<section class="report-assessments" id="reportAssessments"><h2>Arvioinnit</h2><div id="reportAssessmentsContent"></div></section>');$('#reportGrades').innerHTML=parts.map(p=>`<tr><td>${p.name}</td><td>${p.osp} osp</td><td><select class="report-final ${state.finalGrades[p.id]?'':'missing'}" data-id="${p.id}" aria-label="${escapeHtml(p.name)}: arvosana" aria-required="true"><option value="">Valitse</option>${[1,2,3,4,5].map(n=>`<option ${state.finalGrades[p.id]===n?'selected':''} value="${n}">${n}</option>`).join('')}</select> <span class="screen-average">(keskiarvo ${averageFor(p)})</span></td></tr>`).join('');$('#reportAssessmentsContent').innerHTML=parts.map(p=>`<article class="report-assessment"><h3>${escapeHtml(p.name)}</h3><ol>${criteriaFor(p.name).map((text,i)=>`<li><span>${escapeHtml(text)}</span><b>${escapeHtml(criterionValue(p,i,text))}</b></li>`).join('')}</ol><section class="report-demonstration"><h4>Ammattitaidon osoittamistavat</h4><p>${escapeHtml(demonstrationMethodFor(p.name))}</p></section></article>`).join('');notesSection.hidden=!noteParts.length;if(noteParts.length)$('#reportNotesContent').innerHTML=noteParts.map(p=>`<article class="report-note"><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(state.notes[p.id])}</p></article>`).join('');$('#reportScale').innerHTML=assessmentScaleHtml();$$('.report-final').forEach(e=>e.onchange=()=>{if(e.value)state.finalGrades[e.dataset.id]=+e.value;else delete state.finalGrades[e.dataset.id];e.classList.toggle('missing',!e.value);save()});$('#reportSchoolName').textContent=state.info.schoolName||'Nimi puuttuu';$('#reportWorkName').textContent=state.info.workName||'Nimi puuttuu';['sigSchoolDate','sigWorkDate','sigStudentDate'].forEach(id=>{const e=$('#'+id);e.value=state.signatures[id+'Date']||state.info.date||'';e.onchange=()=>{state.signatures[id+'Date']=e.value;save()}});['sigSchool','sigWork','sigStudent'].forEach(setupCanvas)}
+  function setupCanvas(id){const canvas=$('#'+id),data=state.signatures[id],rect=canvas.getBoundingClientRect(),scale=devicePixelRatio||1;canvas.width=rect.width*scale;canvas.height=rect.height*scale;const ctx=canvas.getContext('2d');ctx.scale(scale,scale);ctx.lineWidth=2;ctx.lineCap='round';ctx.strokeStyle='#102a43';if(data){const img=new Image();img.onload=()=>ctx.drawImage(img,0,0,rect.width,rect.height);img.src=data}let drawing=false,last;const pos=e=>{const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};canvas.onpointerdown=e=>{drawing=true;last=pos(e);canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(!drawing)return;const p=pos(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p};canvas.onpointerup=canvas.onpointercancel=()=>{if(!drawing)return;drawing=false;state.signatures[id]=canvas.toDataURL();save()}}
+  $$('.sig-clear').forEach(b=>b.onclick=()=>{delete state.signatures[b.dataset.clear];save();renderReport()});$$('#screen1 input').forEach(e=>e.addEventListener('input',captureInputs));$$('.path').forEach(b=>b.onclick=()=>{state.path=b.dataset.path;state.selected=[];state.active=0;save();loadInputs()});$$('[data-next]').forEach(b=>b.onclick=()=>{captureInputs();show(+b.dataset.next)});$$('[data-back]').forEach(b=>b.onclick=()=>show(+b.dataset.back));$('#toEvaluation').onclick=()=>{captureInputs();if(!state.selected.length){toast('Valitse vähintään yksi tutkinnon osa.');return}show(3)};
+  const reportFileName=()=>`nayttoarviointi_${(state.info.date||new Date().toISOString().slice(0,10)).replace(/[^0-9-]/g,'')}.pdf`;
+  const createReportPdf=()=>{
+    if(missingFinalGrades().length)throw new Error('Tutkinnon osien arvosanat puuttuvat.');
+    if(!state.reviewProcedureAcknowledged)throw new Error('Tiedoksianto arvioinninoikaisumenettelystä puuttuu.');
+    if(!window.jspdf?.jsPDF)throw new Error('PDF-kirjastoa ei saatu ladattua.');
+    const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),width=210,margin=16,contentWidth=width-margin*2,footer=()=>{const page=doc.getNumberOfPages();doc.setFontSize(8);doc.setTextColor(105,117,130);doc.text(`Näytön arviointi · ${page}`,margin,290);doc.setTextColor(20,42,67)};
+    let y=20;
+    const newPage=()=>{footer();doc.addPage();y=20};
+    const ensure=height=>{if(y+height>278)newPage()};
+    const text=(value,size=10,indent=0,leading=4.7)=>{doc.setFontSize(size);const lines=doc.splitTextToSize(String(value),contentWidth-indent);ensure(lines.length*leading+2);doc.text(lines,margin+indent,y);y+=lines.length*leading+2};
+    const heading=(value,size=16)=>{ensure(12);doc.setFont('helvetica','bold');text(value,size,0,6);doc.setFont('helvetica','normal');};
+    const scalePdf=()=>{newPage();heading('Arviointiasteikko 1–5',15);ASSESSMENT_SCALE.forEach(([level,items])=>{heading(level,11);items.forEach(item=>text('- '+item,9.5,4,4.5));y+=2})};
+    doc.setTextColor(20,42,67);heading('Näytön arvioinnin raportti',18);doc.setFontSize(10);doc.setTextColor(74,89,104);text('Logistiikan perustutkinto',10);doc.setTextColor(20,42,67);y+=3;
+    const info=[['Näytön tunniste',state.info.demoId||'—'],['Näyttöpaikka ja yritys',state.info.place||'—'],['Arviointipäivä',dateLabel(state.info.date)],['Osaamisala',PARTS[state.path].name]];
+    info.forEach(([label,value])=>{doc.setFont('helvetica','bold');text(`${label}: `,10,0,4.7);y-=6.7;doc.setFont('helvetica','normal');text(value,10,36,4.7)});y+=4;
+    heading('Tutkinnon osien arvosanat',13);
+    ensure(11);doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(74,89,104);doc.text('TUTKINNON OSA',margin,y);doc.text('LAAJUUS',174,y,{align:'right'});doc.text('ARVOSANA',194,y,{align:'right'});doc.setTextColor(20,42,67);y+=3;doc.setDrawColor(190);doc.line(margin,y,194,y);y+=5;
+    selectedParts().forEach(p=>{ensure(11);doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text(p.name,margin,y);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(`${p.osp} osp`,174,y,{align:'right'});doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(String(state.finalGrades[p.id]),194,y+1,{align:'right'});doc.setFont('helvetica','normal');y+=9});
+    selectedParts().forEach(p=>{newPage();heading(p.name,15);doc.setTextColor(74,89,104);text(`${p.osp} osaamispistettä`,10);doc.setTextColor(20,42,67);criteriaFor(p.name).forEach((criterion,index)=>{const value=criterionValue(p,index,criterion),rows=doc.splitTextToSize(`${index+1}. ${criterion}`,contentWidth-43),valueRows=doc.splitTextToSize(String(value),36),height=Math.max(rows.length*4.6,valueRows.length*4.6);ensure(height+4);doc.setFontSize(9.5);doc.text(rows,margin,y);doc.setFont('helvetica','bold');doc.text(valueRows,194,y,{align:'right'});doc.setFont('helvetica','normal');y+=height+3});y+=3;heading('Ammattitaidon osoittamistavat',11);text(demonstrationMethodFor(p.name),10);const note=(state.notes[p.id]||'').trim();if(note){y+=4;heading('Huomiot',11);text(note,10)}});
+    scalePdf();
+    newPage();heading('Allekirjoitukset',15);
+    const signatures=[['Oppilaitoksen edustaja',state.info.schoolName,'sigSchool','sigSchoolDate'],['Työelämän / oppilaitoksen edustaja',state.info.workName,'sigWork','sigWorkDate'],['Opiskelija','', 'sigStudent','sigStudentDate']];
+    signatures.forEach(([role,name,key,dateKey])=>{if(key==='sigStudent'){ensure(21);heading('Tiedoksianto arvioinninoikaisumenettelystä',11);text('Opiskelija on vahvistanut saaneensa tiedon osaamisen arvioinnin tarkistamista ja oikaisua koskevasta menettelystä sekä siihen liittyvistä määräajoista.',9.5,0,4.5);text('Lisätietoa: oph.fi/fi/koulutus-ja-tutkinnot/oikaisupyynto-arvioinnin-tarkistamista-koskevaan-paatokseen-ammatillisessa',8.5,0,4.1);y+=3}ensure(44);doc.setFont('helvetica','bold');text(role,11);doc.setFont('helvetica','normal');text(name||'____________________________',10);const signature=state.signatures[key];if(signature){try{doc.addImage(signature,'PNG',margin,y,70,18);y+=20}catch{y+=6}}else{y+=12}doc.setDrawColor(110);doc.line(margin,y,margin+80,y);y+=6;text(`Allekirjoituspäivä: ${dateLabel(state.signatures[dateKey]||state.info.date)}`,9);y+=5});
+    footer();return doc.output('blob');
+  };
+  const downloadReportPdf=()=>{const blob=createReportPdf(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=reportFileName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);return blob};
+  $('#saveReport').onclick=()=>{if(!requireFinalGrades())return;try{downloadReportPdf();toast('PDF-raportti tallennettiin laitteelle.')}catch(e){toast('PDF-raportin luonti ei onnistunut.')}};
+  $('#shareReport').onclick=async()=>{if(!requireFinalGrades())return;try{const blob=createReportPdf(),file=new File([blob],reportFileName(),{type:'application/pdf'});if(navigator.canShare?.({files:[file]})){await navigator.share({title:'Näyttöarviointiraportti',files:[file]});return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Tämä selain ei tue PDF:n suoraa jakoa. PDF tallennettiin Lataukset-kansioon.')}catch(e){if(e?.name!=='AbortError')toast('PDF-raportin jako ei onnistunut.')}};
+  $('#shareApp').onclick=async()=>{try{if(navigator.share)await navigator.share({title:'LogPT – Näytön arviointi',url:location.href});else{await navigator.clipboard.writeText(location.href);toast('Sovelluksen linkki kopioitiin leikepöydälle.')}}catch(e){}};$('#clearAll').onclick=()=>{if(confirm('Päätetäänkö näyttö ja poistetaanko kaikki tällä laitteella tallennetut tiedot?')){localStorage.removeItem('nayttoarviointi-demo');state=blank();loadInputs();show(1);toast('Näytön tiedot poistettiin.')}};loadInputs();
+  </script>
+  <script>
+    const cleanCriterionText=text=>String(text).replace(/\s+(?:Opiskelija|opiskelija)\b[\s\S]*$/,'').replace(/\s+\d+\s*$/,'').replace(/\s{2,}/g,' ').trim();
+    Object.keys(CRITERIA).forEach(part=>{CRITERIA[part]=CRITERIA[part].map(cleanCriterionText).filter(Boolean)});
+    const renderReportBase=renderReport;
+    renderReport=()=>{
+      renderReportBase();
+      const studentSignature=$('#sigStudent').closest('.signature');
+      if(!$('#reviewProcedureAcknowledged')){
+        studentSignature.querySelector('span').insertAdjacentHTML('afterend','<div class="assessment-acknowledgement"><label for="reviewProcedureAcknowledged"><input id="reviewProcedureAcknowledged" type="checkbox" aria-describedby="reviewProcedureLink">Olen saanut tiedon osaamisen arvioinnin tarkistamista ja oikaisua koskevasta menettelystä sekä siihen liittyvistä määräajoista.</label><a id="reviewProcedureLink" href="https://www.oph.fi/fi/koulutus-ja-tutkinnot/oikaisupyynto-arvioinnin-tarkistamista-koskevaan-paatokseen-ammatillisessa" target="_blank" rel="noopener noreferrer">Lisätietoa Opetushallituksen sivulla</a></div>');
+      }
+      const acknowledgement=$('#reviewProcedureAcknowledged');
+      acknowledgement.checked=Boolean(state.reviewProcedureAcknowledged);
+      acknowledgement.onchange=()=>{state.reviewProcedureAcknowledged=acknowledgement.checked;save()};
+    };
+    const startActions=document.querySelector('#screen1 .actions');
+    startActions.insertAdjacentHTML('beforeend','<div class="start-actions"><button class="secondary" id="shareAppStart" type="button">↗ Jaa sovellus</button><button class="secondary" id="installAppStart" type="button">↓ Asenna sovellus</button><button class="primary" type="button" data-next="2">Jatka tutkinnon osiin →</button></div>');
+    startActions.querySelector('[data-next]').remove();
+    document.getElementById('shareAppStart').onclick=()=>document.getElementById('shareApp').click();
+    startActions.querySelector('.start-actions [data-next]').onclick=()=>{captureInputs();show(2)};
+    let installPrompt;
+    const installButton=document.getElementById('installAppStart');
+    window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installButton.textContent='↓ Asenna sovellus'});
+    window.addEventListener('appinstalled',()=>{installPrompt=null;installButton.textContent='Sovellus asennettu';toast('Sovellus on asennettu laitteelle.')});
+    installButton.onclick=async()=>{if(!installPrompt){toast('Avaa sovellus Chromessa tai Samsung Internetissä ja valitse valikosta Asenna sovellus / Lisää aloitusnäyttöön.');return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null};
+    const removeCriterionBullets=()=>document.querySelectorAll('.criterion .bullet').forEach(bullet=>bullet.remove());
+    new MutationObserver(removeCriterionBullets).observe(document.getElementById('evaluationContent'),{childList:true,subtree:true});
+    function openMobileModulePanel(){
+      let panel=document.getElementById('mobileModulePanel');
+      if(!panel){
+        document.body.insertAdjacentHTML('beforeend','<div class="mobile-module-panel" id="mobileModulePanel"><section class="mobile-module-sheet" role="dialog" aria-modal="true" aria-label="Valitut tutkinnon osat"><header><h2>Valitut tutkinnon osat</h2><button class="mobile-module-close" id="mobileModuleClose" type="button">Sulje</button></header><div id="mobileModuleItems"></div></section></div>');
+        panel=document.getElementById('mobileModulePanel');
+        document.getElementById('mobileModuleClose').onclick=()=>panel.classList.remove('open');
+        panel.onclick=event=>{if(event.target===panel)panel.classList.remove('open')};
+      }
+      const items=selectedParts();
+      document.getElementById('mobileModuleItems').innerHTML=items.map((part,index)=>{const total=criteriaFor(part.name).length,done=assessedCount(part);return `<button class="mobile-module-choice ${index===state.active?'active':''}" data-mobile-module="${index}" type="button"><span>${escapeHtml(part.name)}</span><small>${done}/${total}</small></button>`}).join('');
+      document.querySelectorAll('[data-mobile-module]').forEach(button=>button.onclick=()=>{state.active=+button.dataset.mobileModule;save();panel.classList.remove('open');renderEvaluation()});
+      panel.classList.add('open');
+    }
+    document.addEventListener('click',event=>{if(event.target.id==='mobileModules'){event.preventDefault();event.stopImmediatePropagation();openMobileModulePanel()}},true);
+    if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}));}
+  </script>
+</body>
+</html>
+
