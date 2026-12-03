@@ -55,6 +55,8 @@ html=html.replace("new Date().toISOString().slice(0,10)","new Date().toLocaleDat
 html=html.replace("if(!state.reviewProcedureAcknowledged){const acknowledgement=", "if(state.selected.includes('Kuljetusalan perustason ammattipätevyys')&&state.completions['Kuljetusalan perustason ammattipätevyys']?.[0]!=='completed'){toast('Vahvista ammattipätevyyden hyväksytty suoritus arvioinnissa.');return false}if(!state.reviewProcedureAcknowledged){const acknowledgement=")
 html=html.replace("<p class=\"lead\">Vahvista tutkinnon osien arvosanat ja piirrä allekirjoitukset ennen raportin tallentamista.</p>","<p class=\"lead\">Vahvista tutkinnon osien arvosanat ja piirrä allekirjoitukset ennen raportin tallentamista. Keskiarvo tukee tarkastelua; arvioijat päättävät lopullisen arvosanan kokonaisuutena.</p>")
 html=html.replace("<h2>Ammattitaidon osoittamistavat</h2><p>'+escapeHtml(demonstrationMethodFor(p.name))", "<h2>'+(p.name==='Kuljetusalan perustason ammattipätevyys'?'Suorituksen edellytykset ja arviointi':'Ammattitaidon osoittamistavat')+'</h2><p>'+escapeHtml(demonstrationMethodFor(p.name))")
+from extend_catalog import extend
+html=extend(html)
 (base/'docs/index.html').write_text(html)
 icons=base/'docs/icons';icons.mkdir(exist_ok=True)
 for size in [192,512]:
@@ -62,9 +64,9 @@ for size in [192,512]:
  d.line([(size*.19,size*.47),(size*.5,size*.20),(size*.81,size*.47)],fill='white',width=w)
  d.rectangle((size*.28,size*.47,size*.72,size*.80),fill='white');d.rectangle((size*.45,size*.60,size*.58,size*.80),fill='#0b3b5f')
  im.save(icons/f'nayttoarviointi-{size}.png')
-manifest=dict(name='RakPT – Rakennusalan näytön arviointi',short_name='RakPT',lang='fi',start_url='./',scope='./',display='standalone',background_color='#f5f8fb',theme_color='#0b3b5f',icons=[dict(src=f'icons/nayttoarviointi-{n}.png',sizes=f'{n}x{n}',type='image/png',purpose='any') for n in [192,512]])
+manifest=dict(name='RakPT – Näytön arviointi',short_name='RakPT',lang='fi',start_url='./',scope='./',display='standalone',background_color='#f5f8fb',theme_color='#0b3b5f',icons=[dict(src=f'icons/nayttoarviointi-{n}.png',sizes=f'{n}x{n}',type='image/png',purpose='any') for n in [192,512]])
 (base/'docs/manifest.webmanifest').write_text(js(manifest))
-(base/'docs/service-worker.js').write_text('''const CACHE='rakpt-v1';const FILES=['./','./index.html','./jspdf.umd.min.js','./manifest.webmanifest','./icons/nayttoarviointi-192.png','./icons/nayttoarviointi-512.png','./perusteet.pdf'];
+(base/'docs/service-worker.js').write_text('''const CACHE='rakpt-v2';const FILES=['./','./index.html','./jspdf.umd.min.js','./manifest.webmanifest','./icons/nayttoarviointi-192.png','./icons/nayttoarviointi-512.png','./perusteet.pdf','./perusteet/talotekniikka.pdf','./perusteet/puhtaus.pdf','./perusteet/sahko.pdf','./perusteet/taideteollisuus.pdf'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('rakpt-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return r}).catch(()=>caches.match(e.request).then(r=>r||(e.request.mode==='navigate'?caches.match('./index.html'):Response.error()))))});
